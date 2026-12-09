@@ -1,0 +1,1895 @@
+<!DOCTYPE HTML>
+<html lang="en" >
+    <head><meta charset="UTF-8">
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type">
+<meta name="google-site-verification" content="MrJpPCJ8htzZlGpC1wo97QA1_XWns05Ez0LBsW3wj3I" /><title>Backend | Redis Distributed Lock with NX PX in Java · Home</title><meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<meta name="description" content="Build Jekyll site with the GitBook style.
+"><meta name="generator" content="Jekyll (using style of GitBook 3.2.3)"><meta name="author" content="Benson Hsu"><link rel="stylesheet" href="/assets/gitbook/style.css">
+<link rel="stylesheet" href="/assets/gitbook/gitbook-plugin-back-to-top-button/plugin.css">
+<link rel="stylesheet" href="/assets/gitbook/gitbook-plugin-expandable-chapters-small2/expandable-chapters-small.css">
+<link rel="stylesheet" href="/assets/gitbook/gitbook-plugin-fontsettings/website.css">
+<link rel="stylesheet" href="/assets/gitbook/gitbook-plugin-search-pro/search.css">
+<link rel="stylesheet" href="/assets/gitbook/gitbook-plugin-splitter/splitter.css">
+
+<link rel="stylesheet" href="/assets/gitbook/rouge/colorful.css">
+
+<link rel="stylesheet" href="/assets/gitbook/custom.css">
+<link rel="stylesheet" href="/assets/gitbook/custom-local.css">
+
+<meta name="HandheldFriendly" content="true"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="apple-touch-icon-precomposed" sizes="152x152" href="/assets/gitbook/images/apple-touch-icon-precomposed-152.png">
+<link rel="shortcut icon" href="/assets/gitbook/images/favicon.ico" type="image/x-icon">
+
+
+
+
+            <link rel="prev" href="/jekyll/2026-09-03-Exception_Practices.html" />
+        
+
+        
+            <link rel="next" href="/jekyll/2026-12-09-ChirpStack_Gateway_Bridge_introduction.html" />
+        
+    </head>
+    <body>
+        <div class="book"><div class="book-summary">
+    <script type="text/javascript">
+        // Fixes the page links scroll problem on both desktop and mobile browsers
+        function pageScrollToTop(element) {
+            // both mobile and non-mobile
+            $('div.body-inner').animate({scrollTop: 0});
+            $(element).parent().find('li>ul>li').removeClass('active');
+            return true;  // propagate
+        }
+        // Fixes the anchor links scroll problem on mobile browsers
+        function mobilePageScrollToAnchor(element) {
+            $(element).closest('li.chapter').find('ul>li').removeClass('active');
+            $(element).parent().addClass('active');
+            if ($(document).width() <= 1240) {
+                $('div.body-inner').animate({scrollTop: $($(element).attr('href')).get(0).offsetTop});
+            }
+            return true;
+        }
+    </script>
+
+    <nav role="navigation">
+        <div id="book-search-input" role="search">
+            <input type="text" placeholder="Type to search" />
+        </div>
+        <div id="book-search-input-link" role="search">
+            <a href="/assets/search.html">Click to Search</a>
+        </div>
+        <ul class="summary">
+            
+            <li class="chapter" data-level="1.1" data-path="">
+            
+                <a href="/" onclick="pageScrollToTop(this)">
+                    Home
+                </a>
+            </li>
+
+            <li class="divider"></li>
+
+            
+                <!-- <p>pages</p> -->
+                
+                    
+
+                    
+
+                    
+                
+            
+                <!-- <p>posts</p> -->
+                
+                    
+
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2026-12-09-ChirpStack_Gateway_Bridge_introduction.html">
+                        
+                            <a href="/jekyll/2026-12-09-ChirpStack_Gateway_Bridge_introduction.html" onclick="pageScrollToTop(this)">
+                                IoT | ChirpStack Gateway Bridge Introduction
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter active" data-level="1.2" data-path="/jekyll/2026-09-08-Redis_NX_PX_introduction.html">
+                        
+                            <a href="/jekyll/2026-09-08-Redis_NX_PX_introduction.html" onclick="pageScrollToTop(this)">
+                                Backend | Redis Distributed Lock with NX PX in Java
+                            </a>
+                            
+                                
+                                    <ul><li><a href="#1-why-single-node-locks-fail-in-distributed-systems" onclick="mobilePageScrollToAnchor(this)" >1. Why Single-Node Locks Fail in Distributed Systems</a></li><li><a href="#2-the-evolution--anti-patterns-of-redis-locks" onclick="mobilePageScrollToAnchor(this)" >2. The Evolution &amp; Anti-Patterns of Redis Locks</a></li><li><a href="#3-the-danger-of-careless-unlocking--lua-script" onclick="mobilePageScrollToAnchor(this)" >3. The Danger of Careless Unlocking &amp; Lua Script</a></li><li><a href="#4-java-implementation-with-spring-data-redis" onclick="mobilePageScrollToAnchor(this)" >4. Java Implementation with Spring Data Redis</a></li><li><a href="#5-advanced-challenges--trade-offs" onclick="mobilePageScrollToAnchor(this)" >5. Advanced Challenges &amp; Trade-offs</a></li><li><a href="#6-conclusion--next-steps" onclick="mobilePageScrollToAnchor(this)" >6. Conclusion &amp; Next Steps</a></li><li><a href="#references" onclick="mobilePageScrollToAnchor(this)" >References</a></li></ul>
+
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2026-09-03-Exception_Practices.html">
+                        
+                            <a href="/jekyll/2026-09-03-Exception_Practices.html" onclick="pageScrollToTop(this)">
+                                Note | Exception Handling Best Practices
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2026-07-08-MQTT_introduction.html">
+                        
+                            <a href="/jekyll/2026-07-08-MQTT_introduction.html" onclick="pageScrollToTop(this)">
+                                IoT | MQTT Introduction
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2026-06-11-nextauth.html">
+                        
+                            <a href="/jekyll/2026-06-11-nextauth.html" onclick="pageScrollToTop(this)">
+                                Note | NextAuth &amp; OIDC Practical Example
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2026-06-09-SSO_introduction.html">
+                        
+                            <a href="/jekyll/2026-06-09-SSO_introduction.html" onclick="pageScrollToTop(this)">
+                                Note | SSO Introduction
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2026-03-31-database_scale_out.html">
+                        
+                            <a href="/jekyll/2026-03-31-database_scale_out.html" onclick="pageScrollToTop(this)">
+                                Backend | Database Scale Out
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2026-02-05-swagger.html">
+                        
+                            <a href="/jekyll/2026-02-05-swagger.html" onclick="pageScrollToTop(this)">
+                                Backend | Swagger
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2026-02-02-inversion_of_control.html">
+                        
+                            <a href="/jekyll/2026-02-02-inversion_of_control.html" onclick="pageScrollToTop(this)">
+                                Pattern | Inversion of Control
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2026-01-29-the_12_factor_app.html">
+                        
+                            <a href="/jekyll/2026-01-29-the_12_factor_app.html" onclick="pageScrollToTop(this)">
+                                Backend | The 12-Factor App
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2026-01-26-ACPI_States.html">
+                        
+                            <a href="/jekyll/2026-01-26-ACPI_States.html" onclick="pageScrollToTop(this)">
+                                Note | ACPI States
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2026-01-24-BIOS_introduction.html">
+                        
+                            <a href="/jekyll/2026-01-24-BIOS_introduction.html" onclick="pageScrollToTop(this)">
+                                Note | BIOS Introduction
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2026-01-17-I2C_introduction.html">
+                        
+                            <a href="/jekyll/2026-01-17-I2C_introduction.html" onclick="pageScrollToTop(this)">
+                                Note | I2C Introduction
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2025-11-21-llvm_cpu0_create_backend.html">
+                        
+                            <a href="/jekyll/2025-11-21-llvm_cpu0_create_backend.html" onclick="pageScrollToTop(this)">
+                                LLVM | CPU0 Create Backend Machine
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2025-11-20-tablegen_introduction.html">
+                        
+                            <a href="/jekyll/2025-11-20-tablegen_introduction.html" onclick="pageScrollToTop(this)">
+                                LLVM | TableGen Introduction
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2025-11-14-computer_organization_pipeline_hazards.html">
+                        
+                            <a href="/jekyll/2025-11-14-computer_organization_pipeline_hazards.html" onclick="pageScrollToTop(this)">
+                                Computer Organization | Pipelines Hazards
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2025-11-12-computer_organization_pipeline.html">
+                        
+                            <a href="/jekyll/2025-11-12-computer_organization_pipeline.html" onclick="pageScrollToTop(this)">
+                                Computer Organization | Pipelines
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2025-09-21-Resource_Acquisition_Is_Initialization.html">
+                        
+                            <a href="/jekyll/2025-09-21-Resource_Acquisition_Is_Initialization.html" onclick="pageScrollToTop(this)">
+                                C++ | Resource Acquisition Is Initialization (RAII)
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2025-09-13-Big_Number_Multiplication.html">
+                        
+                            <a href="/jekyll/2025-09-13-Big_Number_Multiplication.html" onclick="pageScrollToTop(this)">
+                                Algorithm | Big Number Multiplication
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2025-08-09-how_do_cpp_compiler_gen_exe_file.html">
+                        
+                            <a href="/jekyll/2025-08-09-how_do_cpp_compiler_gen_exe_file.html" onclick="pageScrollToTop(this)">
+                                C++ | How C++ Compiler Generates Executable File
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2025-03-21-fluent_interface.html">
+                        
+                            <a href="/jekyll/2025-03-21-fluent_interface.html" onclick="pageScrollToTop(this)">
+                                Pattern | Fluent Interface
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2024-10-17-KLEE_symbolic_execution.html">
+                        
+                            <a href="/jekyll/2024-10-17-KLEE_symbolic_execution.html" onclick="pageScrollToTop(this)">
+                                Paper | KLEE: Introducing Symbolic Execution
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2024-07-28-parallel_and_distributed_systems_introduction.html">
+                        
+                            <a href="/jekyll/2024-07-28-parallel_and_distributed_systems_introduction.html" onclick="pageScrollToTop(this)">
+                                PDS | Introduction of Parallel and Distributed Systems
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekylls/2024-06-21-competitive_paging_algorithm.html">
+                        
+                            <a href="/jekylls/2024-06-21-competitive_paging_algorithm.html" onclick="pageScrollToTop(this)">
+                                Algorithm | Competitive Paging Algorithm
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekylls/2024-06-09-arch_user_repository.html">
+                        
+                            <a href="/jekylls/2024-06-09-arch_user_repository.html" onclick="pageScrollToTop(this)">
+                                Note | Arch User Repository
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekylls/2024-04-09-hirschbergs_algorithm.html">
+                        
+                            <a href="/jekylls/2024-04-09-hirschbergs_algorithm.html" onclick="pageScrollToTop(this)">
+                                Algorithm | Hirschberg&#39;s Algorithm
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekylls/2024-03-08-ANTLR_guide.html">
+                        
+                            <a href="/jekylls/2024-03-08-ANTLR_guide.html" onclick="pageScrollToTop(this)">
+                                Compiler | ANTLR Guide
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekylls/2024-03-06-arch_linux_installation.html">
+                        
+                            <a href="/jekylls/2024-03-06-arch_linux_installation.html" onclick="pageScrollToTop(this)">
+                                Note | Arch Linux Installation
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekylls/2024-03-01-maven_multi_module_project.html">
+                        
+                            <a href="/jekylls/2024-03-01-maven_multi_module_project.html" onclick="pageScrollToTop(this)">
+                                Note | Apache Maven Multi-Module Project Guide
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2024-02-03-storage_and_file_system.html">
+                        
+                            <a href="/jekyll/2024-02-03-storage_and_file_system.html" onclick="pageScrollToTop(this)">
+                                OS | Storage and File System
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekylls/2024-01-05-debian_btrfs.html">
+                        
+                            <a href="/jekylls/2024-01-05-debian_btrfs.html" onclick="pageScrollToTop(this)">
+                                Note | Using btrfs on Debian
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekylls/2023-12-26-code_generation.html">
+                        
+                            <a href="/jekylls/2023-12-26-code_generation.html" onclick="pageScrollToTop(this)">
+                                Compiler | Code Generation (Unfinished)
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2023-12-23-virtual_memory.html">
+                        
+                            <a href="/jekyll/2023-12-23-virtual_memory.html" onclick="pageScrollToTop(this)">
+                                OS | Virtual Memory
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2023-12-20-system_testing.html">
+                        
+                            <a href="/jekyll/2023-12-20-system_testing.html" onclick="pageScrollToTop(this)">
+                                Testing | System Testing
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2023-12-12-mutation_testing.html">
+                        
+                            <a href="/jekyll/2023-12-12-mutation_testing.html" onclick="pageScrollToTop(this)">
+                                Testing | Mutation Testing
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2023-12-10-main_memory.html">
+                        
+                            <a href="/jekyll/2023-12-10-main_memory.html" onclick="pageScrollToTop(this)">
+                                OS | Main Memory
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2023-12-09-class_level_testing.html">
+                        
+                            <a href="/jekyll/2023-12-09-class_level_testing.html" onclick="pageScrollToTop(this)">
+                                Testing | Class-Level Unit Testing
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekylls/2023-11-29-semantic_analysis.html">
+                        
+                            <a href="/jekylls/2023-11-29-semantic_analysis.html" onclick="pageScrollToTop(this)">
+                                Compiler | Semantic Analysis Notes
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2023-11-28-test_coverage_criteria.html">
+                        
+                            <a href="/jekyll/2023-11-28-test_coverage_criteria.html" onclick="pageScrollToTop(this)">
+                                Note | Test Coverage Criteria
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2023-11-25-method_level_structural_unit_testing.html">
+                        
+                            <a href="/jekyll/2023-11-25-method_level_structural_unit_testing.html" onclick="pageScrollToTop(this)">
+                                Testing | Method-Level Structural Unit Testing
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2023-11-24-deadlock.html">
+                        
+                            <a href="/jekyll/2023-11-24-deadlock.html" onclick="pageScrollToTop(this)">
+                                OS | Deadlock
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2023-11-23-based_on_clp_testcases.html">
+                        
+                            <a href="/jekyll/2023-11-23-based_on_clp_testcases.html" onclick="pageScrollToTop(this)">
+                                Testing | Based on CLP Testcases
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2023-11-09-synchronization.html">
+                        
+                            <a href="/jekyll/2023-11-09-synchronization.html" onclick="pageScrollToTop(this)">
+                                OS | Synchronization (Unfinished)
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2023-10-28-method_level_function_unit_testing.html">
+                        
+                            <a href="/jekyll/2023-10-28-method_level_function_unit_testing.html" onclick="pageScrollToTop(this)">
+                                Testing | Method-Level Functional Unit Testing
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekylls/2023-10-26-syntax_analysis.html">
+                        
+                            <a href="/jekylls/2023-10-26-syntax_analysis.html" onclick="pageScrollToTop(this)">
+                                Compiler | Syntax Analysis Notes
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2023-10-19-cpu_scheduler.html">
+                        
+                            <a href="/jekyll/2023-10-19-cpu_scheduler.html" onclick="pageScrollToTop(this)">
+                                OS | CPU Scheduler
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2023-10-18-process_thread.html">
+                        
+                            <a href="/jekyll/2023-10-18-process_thread.html" onclick="pageScrollToTop(this)">
+                                OS | Process and Thread
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2023-10-17-container_of.html">
+                        
+                            <a href="/jekyll/2023-10-17-container_of.html" onclick="pageScrollToTop(this)">
+                                Note | Linux Kernel Macro container_of &amp; offsetof
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2023-10-10-test_case_generation.html">
+                        
+                            <a href="/jekyll/2023-10-10-test_case_generation.html" onclick="pageScrollToTop(this)">
+                                Testing | Test Case Generation
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2023-10-09-operating_system_structure.html">
+                        
+                            <a href="/jekyll/2023-10-09-operating_system_structure.html" onclick="pageScrollToTop(this)">
+                                OS | Operating System Structure
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2023-09-23-software_testing_introduction.html">
+                        
+                            <a href="/jekyll/2023-09-23-software_testing_introduction.html" onclick="pageScrollToTop(this)">
+                                Testing | Software Testing Introduction
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekylls/2023-09-21-lexical_analysis.html">
+                        
+                            <a href="/jekylls/2023-09-21-lexical_analysis.html" onclick="pageScrollToTop(this)">
+                                Compiler | Lexical Analysis Notes
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2023-09-20-compiler_introduction.html">
+                        
+                            <a href="/jekyll/2023-09-20-compiler_introduction.html" onclick="pageScrollToTop(this)">
+                                Compiler | Compilers Introduction
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2023-09-12-operating_system_introduction.html">
+                        
+                            <a href="/jekyll/2023-09-12-operating_system_introduction.html" onclick="pageScrollToTop(this)">
+                                OS | Operating System Introduction
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2023-09-07-test_case_generation_based_on_constraint_logic_graph.html">
+                        
+                            <a href="/jekyll/2023-09-07-test_case_generation_based_on_constraint_logic_graph.html" onclick="pageScrollToTop(this)">
+                                Paper | Test Case Generation Based on Constraint Logic Graph
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2023-09-07-Introduction_OCL.html">
+                        
+                            <a href="/jekyll/2023-09-07-Introduction_OCL.html" onclick="pageScrollToTop(this)">
+                                Note | Object Constraint Language Concepts (Unfinished)
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2023-08-06-gdb_introduction.html">
+                        
+                            <a href="/jekyll/2023-08-06-gdb_introduction.html" onclick="pageScrollToTop(this)">
+                                Note | GNU Debugger Quick Notes
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2023-08-05-linux_kernel_complie.html">
+                        
+                            <a href="/jekyll/2023-08-05-linux_kernel_complie.html" onclick="pageScrollToTop(this)">
+                                OS | Linux Kernel Compilation
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2023-07-28-UML_structure_diagrams.html">
+                        
+                            <a href="/jekyll/2023-07-28-UML_structure_diagrams.html" onclick="pageScrollToTop(this)">
+                                Note | UML Structure Diagrams Introduction
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2023-07-28-UML_behavior_diagrams.html">
+                        
+                            <a href="/jekyll/2023-07-28-UML_behavior_diagrams.html" onclick="pageScrollToTop(this)">
+                                Note | UML Behavior Diagrams Introduction (Unfinished)
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2023-07-26-unified_modeling_language.html">
+                        
+                            <a href="/jekyll/2023-07-26-unified_modeling_language.html" onclick="pageScrollToTop(this)">
+                                Note | Unified Modeling Language Concepts
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2023-07-22-property_based_testing_entropy_guided_backbox_REST_API-_fuzzer.html">
+                        
+                            <a href="/jekyll/2023-07-22-property_based_testing_entropy_guided_backbox_REST_API-_fuzzer.html" onclick="pageScrollToTop(this)">
+                                Paper | BenFuzz: A Property Based Testing and Entropy Guided Blackbox REST API Fuzzer
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2023-07-19-MVVM_modeling_methodology_user_interface.html">
+                        
+                            <a href="/jekyll/2023-07-19-MVVM_modeling_methodology_user_interface.html" onclick="pageScrollToTop(this)">
+                                Paper | A MVVM Modeling Methodology for Information Systems User Interface Design
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2023-07-18-software_arch_pattern.html">
+                        
+                            <a href="/jekyll/2023-07-18-software_arch_pattern.html" onclick="pageScrollToTop(this)">
+                                Note | Architectural Patterns Compare MVP, MVC, MVVM
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2023-07-18-automated_gen_test_case_using_UML.html">
+                        
+                            <a href="/jekyll/2023-07-18-automated_gen_test_case_using_UML.html" onclick="pageScrollToTop(this)">
+                                Paper | Automated-generating test case using UML statechart diagrams (Unfinished)
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2023-06-23-Intergrated_environment_sdd.html">
+                        
+                            <a href="/jekyll/2023-06-23-Intergrated_environment_sdd.html" onclick="pageScrollToTop(this)">
+                                Paper | An Integrated Environment for Specification Driven Development (Unfinished)
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2023-05-28-characteristics_of_bdd.html">
+                        
+                            <a href="/jekyll/2023-05-28-characteristics_of_bdd.html" onclick="pageScrollToTop(this)">
+                                Paper | A Study of the Characteristics of Behaviour Driven Development
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2023-05-20-analysis_mutation_testing.html">
+                        
+                            <a href="/jekyll/2023-05-20-analysis_mutation_testing.html" onclick="pageScrollToTop(this)">
+                                Paper | An Analysis and Survey of the Development of Mutation Testing
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2023-04-21-tdd_concepts.html">
+                        
+                            <a href="/jekyll/2023-04-21-tdd_concepts.html" onclick="pageScrollToTop(this)">
+                                Paper | Test-driven development concepts, taxonomy, and future direction
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2023-04-18-applying_isoiec25010.html">
+                        
+                            <a href="/jekyll/2023-04-18-applying_isoiec25010.html" onclick="pageScrollToTop(this)">
+                                Paper | Applying the ISO/IEC 25010 Quality Models to Software Product
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2023-04-13-software_standard.html">
+                        
+                            <a href="/jekyll/2023-04-13-software_standard.html" onclick="pageScrollToTop(this)">
+                                Note | Standard - ISO/IEC
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2023-02-04-algorithm_kmp.html">
+                        
+                            <a href="/jekyll/2023-02-04-algorithm_kmp.html" onclick="pageScrollToTop(this)">
+                                Leetcode | Algorithm - KMP
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2023-01-12-gomoku_ai.html">
+                        
+                            <a href="/jekyll/2023-01-12-gomoku_ai.html" onclick="pageScrollToTop(this)">
+                                Note | Gomoku AI - Game Tree
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2022-11-24-git_commit.html">
+                        
+                            <a href="/jekyll/2022-11-24-git_commit.html" onclick="pageScrollToTop(this)">
+                                Note | Commit Message Format
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2022-11-08-ai_csp.html">
+                        
+                            <a href="/jekyll/2022-11-08-ai_csp.html" onclick="pageScrollToTop(this)">
+                                Note | Constraint Satisfaction Problem
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2022-11-07-network_urat.html">
+                        
+                            <a href="/jekyll/2022-11-07-network_urat.html" onclick="pageScrollToTop(this)">
+                                Note | Basic UART Concept
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2022-11-05-docker_jekyll.html">
+                        
+                            <a href="/jekyll/2022-11-05-docker_jekyll.html" onclick="pageScrollToTop(this)">
+                                Note | Docker Build Github Pages
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/1970-01-01-virtual_machine_tool.html">
+                        
+                            <a href="/jekyll/1970-01-01-virtual_machine_tool.html" onclick="pageScrollToTop(this)">
+                                Tool | Virtual Machine
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/1970-01-01-linux_config.html">
+                        
+                            <a href="/jekyll/1970-01-01-linux_config.html" onclick="pageScrollToTop(this)">
+                                Tool | Linux Config
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/1970-01-01-leetcode_guide.html">
+                        
+                            <a href="/jekyll/1970-01-01-leetcode_guide.html" onclick="pageScrollToTop(this)">
+                                Leetcode | Master Guide
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/1970-01-01-editor_envirmnment.html">
+                        
+                            <a href="/jekyll/1970-01-01-editor_envirmnment.html" onclick="pageScrollToTop(this)">
+                                Tool | Edirot Guide
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+
+                    
+                        <li class="divider"></li>
+                    
+                
+            
+        </ul>
+    </nav>
+</div>
+<div class="book-body">
+                <div class="book-header" role="navigation">
+                    <!-- Title -->
+                    <h1>
+                        <i class="fa fa-circle-o-notch fa-spin"></i>
+                        
+                            <a href="." >Backend | Redis Distributed Lock with NX PX in Java</a>
+                        
+                    </h1>
+                </div>
+
+                <div class="body-inner"><div class="page-wrapper" tabindex="-1" role="main">
+    
+
+    <div class="page-inner">
+        <div class="normal">
+            
+            
+            <section class="normal">September 08, 2026 </section>
+            
+        </div>
+        <div id="book-search-results">
+            <div class="search-noresults">
+                <section class="normal markdown-section">
+                    
+                        <h1 id="/jekyll/Redis_NX_PX_introduction">Backend | Redis Distributed Lock with NX PX in Java</h1>
+                    
+
+                    <blockquote class="block-tip">
+  <p>在單體架構轉向分散式架構的過程中，<strong>Lock</strong> 的邊界從 JVM 記憶體跨越到了網路。雖然 Java 社群有開箱即用的 Redisson 框架，
+但理解底層 SET key value NX PX 與 Lua 腳本的協同機制，才是掌握分散式並發控制與除錯能力的關鍵基石。</p>
+</blockquote>
+
+<blockquote class="block-warning">
+  <p>本文將從 JVM 單機鎖失效的本質出發，剖析 Redis 鎖從早期的 SETNX 演進至 SET … NX PX 的關鍵原因，
+並透過 Spring Data Redis (StringRedisTemplate) 實作一個支援 AutoCloseable（try-with-resources）的安全分散式鎖。</p>
+</blockquote>
+
+<hr />
+
+<h3 id="1-why-single-node-locks-fail-in-distributed-systems">1. Why Single-Node Locks Fail in Distributed Systems</h3>
+
+<blockquote class="block-tip">
+  <p><strong>核心問題</strong>：Java 單機同步原語的假設基礎是「單一 JVM 共享記憶體（Shared Heap Memory）」，
+當系統水平擴展至多個 Spring Boot 實例（Pods）時，單機鎖無法跨越網路邊界。</p>
+</blockquote>
+
+<p>在傳統單體應用（Monolithic Application）中，當多個執行緒需要競爭修改同一筆資源（例如扣減庫存、扣款）時，Java 開發者通常會直接使用 JDK 提供的同步工具：</p>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">synchronized</code> 關鍵字（依賴 JVM 物件頭部的 Mark Word 與 Monitor 機制）</li>
+  <li><code class="language-plaintext highlighter-rouge">java.util.concurrent.locks.ReentrantLock</code>（依賴 AQS - AbstractQueuedSynchronizer）</li>
+</ul>
+
+<p>這些機制之所以能保證執行緒安全，是因為所有執行緒都在<strong>同一個 JVM 進程</strong>內運行，共享相同的記憶體定址空間，CPU 與作業系統核心能夠透過 CAS 原語與記憶體屏障提供強一致性保護。</p>
+
+<p>然而，當系統走向微服務架構並透過 Kubernetes 進行 <strong>水平擴展（Scale Out）</strong>，部署了多個獨立的 Spring Boot 實例時，單機鎖就徹底失去了保護能力：</p>
+
+<pre><code class="language-mermaid">%%{init: {'themeVariables': { 'fontSize': '16px' }}}%%
+graph TD
+    UserA["User Request 1"] --&gt; Pod1["Spring Boot (Pod 1)&lt;br/&gt;(local: ReentrantLock)"]
+    UserB["User Request 2"] --&gt; Pod2["Spring Boot (Pod 2)&lt;br/&gt;(local: ReentrantLock)"]
+
+    Pod1 --&gt;|Concurrent Read /&lt;br/&gt;Deduct Stock| DB[(Shared Database)]
+    Pod2 --&gt;|Concurrent Read /&lt;br/&gt;Deduct Stock| DB
+
+    subgraph Problem ["Race Condition"]
+        Pod1
+        Pod2
+    end
+</code></pre>
+
+<p>如上圖所示，Pod 1 內的 <code class="language-plaintext highlighter-rouge">ReentrantLock</code> 只能鎖住 Pod 1 內部的執行緒，完全無法感知 Pod 2 正在同時存取資料庫，最終導致嚴重的 <strong>Race Condition（競態條件）</strong> 與超賣事故。</p>
+
+<p>要解決多實例之間的資源互斥，我們必須將鎖的狀態提升至所有 Pod 都能存取的 <strong>外部集中式儲存</strong>。
+而具備百萬級 QPS、記憶體操作以及單執行緒指令序列化特性的 <strong>Redis</strong>，便成了最常見的協調者。</p>
+
+<blockquote>
+  <p>所以分散式鎖的核心本質是，由一個第三方的集中式服務（Redis、ZooKeeper、etcd）來管理鎖的狀態，所有分散式節點都透過網路協議與這個服務進行互斥協調。</p>
+</blockquote>
+
+<blockquote class="block-warning">
+  <p>要注意第三方集中式服務依然會遇到 Atomicity、Deadlock、Unlock Safety 等問題，再深入的底層討論不在這篇文章範圍內，
+本文將專注於 Redis 的 NX PX 如何解決這些問題。</p>
+</blockquote>
+
+<hr />
+
+<h3 id="2-the-evolution--anti-patterns-of-redis-locks">2. The Evolution &amp; Anti-Patterns of Redis Locks</h3>
+
+<blockquote class="block-tip">
+  <p><strong>核心原則</strong>：「加鎖」與「設定過期時間」必須在單一指令週期內完成（原子性），任何分步呼叫在遇到伺服器重啟或網路抖動時，都會退化為全系統的永久死鎖。</p>
+</blockquote>
+
+<h4 id="21-early-approach-two-step-setnx--expire-calls-fatal-deadlock-vulnerability">2.1 Early Approach: Two-Step setnx() + expire() Calls (Fatal Deadlock Vulnerability)</h4>
+
+<blockquote>
+  <p>即使放到單體 Lock 也會有 Lock 之後出現 Crash 導致 Deadlock 的問題</p>
+</blockquote>
+
+<p>在 Redis 早期版本中，許多 Java 開發者會使用 <code class="language-plaintext highlighter-rouge">RedisTemplate</code> 寫出類似以下的程式碼：</p>
+
+<div class="language-java highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">// Classic Anti-Pattern: SETNX + EXPIRE (Non-atomic)</span>
+<span class="nc">Boolean</span> <span class="n">success</span> <span class="o">=</span> <span class="n">stringRedisTemplate</span><span class="o">.</span><span class="na">opsForValue</span><span class="o">().</span><span class="na">setIfAbsent</span><span class="o">(</span><span class="s">"lock:order:1001"</span><span class="o">,</span> <span class="s">"1"</span><span class="o">);</span>
+
+<span class="k">if</span> <span class="o">(</span><span class="nc">Boolean</span><span class="o">.</span><span class="na">TRUE</span><span class="o">.</span><span class="na">equals</span><span class="o">(</span><span class="n">success</span><span class="o">))</span> <span class="o">{</span>
+    <span class="c1">// If the EXPIRE command never reaches Redis, the lock will remain indefinitely.</span>
+    <span class="n">stringRedisTemplate</span><span class="o">.</span><span class="na">expire</span><span class="o">(</span><span class="s">"lock:order:1001"</span><span class="o">,</span> <span class="mi">30</span><span class="o">,</span> <span class="nc">TimeUnit</span><span class="o">.</span><span class="na">SECONDS</span><span class="o">);</span>
+
+    <span class="k">try</span> <span class="o">{</span>
+        <span class="c1">// Business logic</span>
+        <span class="n">doBusiness</span><span class="o">();</span>
+    <span class="o">}</span> <span class="k">finally</span> <span class="o">{</span>
+        <span class="n">stringRedisTemplate</span><span class="o">.</span><span class="na">delete</span><span class="o">(</span><span class="s">"lock:order:1001"</span><span class="o">);</span>
+    <span class="o">}</span>
+<span class="o">}</span>
+</code></pre></div></div>
+
+<p>這段程式碼在分散式環境中存在致命漏洞：<strong><code class="language-plaintext highlighter-rouge">SETNX</code> 與 <code class="language-plaintext highlighter-rouge">EXPIRE</code> 不是原子操作（Non-atomic）</strong>。</p>
+
+<pre><code class="language-mermaid">%%{init: {'themeVariables': { 'fontSize': '16px' }}}%%
+sequenceDiagram
+    autonumber
+    actor PodA as Pod A
+    participant Redis as Redis Server
+
+    PodA-&gt;&gt;Redis: SETNX lock:order:1001 "1"
+    Redis--&gt;&gt;PodA: (integer) 1 (Acquired)
+    Note over PodA: Critical Failure (JVM OOM / Pod Restart)
+    Note right of Redis: EXPIRE command dropped&lt;br/&gt;TTL = -1 (Infinite)
+    actor PodB as Pod B
+    PodB-&gt;&gt;Redis: SETNX lock:order:1001 "1"
+    Redis--&gt;&gt;PodB: (integer) 0 (Rejected)
+    Note over PodB: Permanent Deadlock
+</code></pre>
+
+<blockquote class="block-danger">
+  <p>只要 Pod 在執行 SETNX 成功後、尚未送出 EXPIRE 之前發生崩潰，這個 Key 就會永久駐留在 Redis 中（TTL = -1）。
+後續所有請求都會被永遠擋在門外，造成不可逆的死鎖。</p>
+</blockquote>
+
+<h4 id="22-modern-approach-single-command-atomicity-via-set-key-value-nx-px">2.2 Modern Approach: Single-Command Atomicity via SET key value NX PX</h4>
+
+<blockquote class="block-tip">
+  <p>於是聰明的你立刻想到了，取得 Lock 的服務一定會有意外崩潰的可能性，那我們能不能給這個 Lock 加上一個 TTL 呢，
+這樣即使服務 Crash 也能自動釋放鎖，避免死鎖</p>
+</blockquote>
+
+<p>為徹底解決死鎖問題，Redis 2.6.12 擴充了標準的 <code class="language-plaintext highlighter-rouge">SET</code> 指令，將互斥判斷與逾時設定合併為單一原子操作：</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>SET lock:order:1001 <span class="s2">"uuid-token"</span> NX PX 30000
+</code></pre></div></div>
+
+<p>在 Spring Data Redis 中，官方直接封裝了對應的原子方法：</p>
+
+<div class="language-java highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">// Native atomic operation: SET key value NX PX</span>
+<span class="nc">Boolean</span> <span class="n">acquired</span> <span class="o">=</span> <span class="n">stringRedisTemplate</span><span class="o">.</span><span class="na">opsForValue</span><span class="o">().</span><span class="na">setIfAbsent</span><span class="o">(</span>
+    <span class="s">"lock:order:1001"</span><span class="o">,</span>
+    <span class="n">requestId</span><span class="o">,</span>                     <span class="c1">// Unique Request ID / UUID (Prevents accidental deletion)</span>
+    <span class="nc">Duration</span><span class="o">.</span><span class="na">ofMillis</span><span class="o">(</span><span class="mi">30000</span><span class="o">)</span>       <span class="c1">// Millisecond-level TTL (Prevents deadlock)</span>
+<span class="o">);</span>
+</code></pre></div></div>
+
+<p>指令參數精準剖析如下：</p>
+
+<table>
+  <thead>
+    <tr>
+      <th style="text-align: left">參數</th>
+      <th style="text-align: left">類型 / 對應 API</th>
+      <th style="text-align: left">作用與職責</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">Key</code></td>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">String</code></td>
+      <td style="text-align: left">鎖定的資源識別碼（例如 <code class="language-plaintext highlighter-rouge">lock:order:1001</code>）</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">Value</code></td>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">String (UUID)</code></td>
+      <td style="text-align: left">每個請求產生的唯一隨機識別碼，用於<strong>釋放鎖時校驗身分</strong></td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">NX</code></td>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">setIfAbsent</code></td>
+      <td style="text-align: left"><strong>Not Exist</strong>：只有 Key 不存在時才寫入，保證互斥性</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">PX 30000</code></td>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">Duration.ofMillis(30000)</code></td>
+      <td style="text-align: left">設定毫秒級過期時間，確保節點崩潰時鎖能自動釋放（防死鎖）</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>底層透過 Redis 單執行緒依序執行指令的特性，<code class="language-plaintext highlighter-rouge">SET ... NX PX</code> 保證「檢查 Key 是否存在」與「寫入並設定過期時間」在同一個 CPU 指令週期內完成，完全杜絕了加鎖階段的死鎖破口。</p>
+
+<hr />
+
+<h3 id="3-the-danger-of-careless-unlocking--lua-script">3. The Danger of Careless Unlocking &amp; Lua Script</h3>
+
+<blockquote class="block-tip">
+  <p>解鎖絕非單純的 delete(key)，必須嚴格核對「當前持有鎖的 Value 是否為自己」，且核對與刪除必須具備原子性。</p>
+</blockquote>
+
+<h4 id="31-why-direct-deletekey-causes-accidental-lock-deletion">3.1 Why Direct delete(key) Causes Accidental Lock Deletion?</h4>
+
+<p>在 Java 實務開發中，許多人會在 <code class="language-plaintext highlighter-rouge">finally</code> 區塊直接呼叫 <code class="language-plaintext highlighter-rouge">stringRedisTemplate.delete(key)</code>。然而在高並發環境下，
+這會引發嚴重的<strong>連鎖誤刪（Cascading Lock Mis-deletion）</strong>：</p>
+
+<pre><code class="language-mermaid">%%{init: {'themeVariables': { 'fontSize': '16px' }}}%%
+sequenceDiagram
+    autonumber
+    actor A as Pod A (Thread 1)
+    actor B as Pod B (Thread 2)
+    actor C as Pod C (Thread 3)
+    participant Redis as Redis Server
+
+    rect rgb(240, 248, 255)
+        Note over A,Redis: Phase 1: Lock acquired, JVM Full GC occurs
+        A-&gt;&gt;Redis: SET lock "A" NX PX 5000
+        Redis--&gt;&gt;A: OK (TTL: 5s)
+        Note over A: Long STW GC / Slow query (&gt; 5s)
+    end
+
+    rect rgb(245, 245, 245)
+        Note over B,Redis: Phase 2: TTL expired, Pod B acquires lock
+        Note right of Redis: Key evicted
+        B-&gt;&gt;Redis: SET lock "B" NX PX 5000
+        Redis--&gt;&gt;B: OK
+    end
+
+    rect rgb(255, 250, 235)
+        Note over A,Redis: Phase 3: Pod A resumes, deletes Pod B's lock
+        Note over A: Executes finally block
+        A-&gt;&gt;Redis: DEL lock
+        Redis--&gt;&gt;A: 1 (Deleted active lock)
+    end
+
+    rect rgb(245, 255, 245)
+        Note over C,Redis: Phase 4: Mutual exclusion broken
+        C-&gt;&gt;Redis: SET lock "C" NX PX 5000
+        Redis--&gt;&gt;C: OK
+        Note over B,C: Concurrent execution in critical section
+    end
+</code></pre>
+
+<p>這場災難的關鍵在於：</p>
+<ol>
+  <li><strong>Pod A 的業務處理時間或 GC 停頓超過了 TTL，導致鎖被 Redis 自動釋放</strong>。</li>
+  <li><strong>Pod B 趁機取得鎖並正在執行臨界區邏輯</strong>。</li>
+  <li><strong>Pod A 恢復執行並呼叫 <code class="language-plaintext highlighter-rouge">DEL</code>，但刪除的卻是 Pod B 的鎖</strong>。</li>
+  <li>導致 Pod C 也能取得鎖，<strong>互斥性完全蕩然無存</strong>。</li>
+</ol>
+
+<hr />
+
+<h4 id="32-proper-solution-atomic-ownership-verification--deletion-via-lua-script">3.2 Proper Solution: Atomic Ownership Verification &amp; Deletion via Lua Script</h4>
+
+<p>要安全解鎖，必須先透過 <code class="language-plaintext highlighter-rouge">GET</code> 比對 Key 的 Value 是否與自己加鎖時寫入的 <code class="language-plaintext highlighter-rouge">UUID</code> 一致，一致才允許執行 <code class="language-plaintext highlighter-rouge">DEL</code>。</p>
+
+<p>由於「比對」與「刪除」是兩步操作，若在 Java 代碼中分開執行依然存在 Race Condition，因此必須使用 <strong>Lua 腳本</strong> 交給 Redis 執行：</p>
+
+<div class="language-lua highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- KEYS[1]: Lock key name (e.g., lock:order:1001)</span>
+<span class="c1">-- ARGV[1]: Caller's unique UUID token</span>
+
+<span class="k">if</span> <span class="n">redis</span><span class="p">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"get"</span><span class="p">,</span> <span class="n">KEYS</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span> <span class="o">==</span> <span class="n">ARGV</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="k">then</span>
+    <span class="k">return</span> <span class="n">redis</span><span class="p">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"del"</span><span class="p">,</span> <span class="n">KEYS</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+<span class="k">else</span>
+    <span class="k">return</span> <span class="mi">0</span>
+<span class="k">end</span>
+</code></pre></div></div>
+
+<blockquote class="block-tip">
+  <p><strong>為什麼 Lua 腳本能保證安全？</strong>
+Redis 在執行 Lua 腳本時會將其包裝為單一事務，執行期間不會穿插任何其他客戶端的命令。這確保了「驗證身分」與「執行刪除」兩者之間的絕對原子性。</p>
+</blockquote>
+
+<hr />
+
+<h3 id="4-java-implementation-with-spring-data-redis">4. Java Implementation with Spring Data Redis</h3>
+
+<blockquote class="block-tip">
+  <p><strong>實務原則</strong>：在 Java 中實作鎖時，應利用 <code class="language-plaintext highlighter-rouge">AutoCloseable</code> 介面搭配 <code class="language-plaintext highlighter-rouge">try-with-resources</code> 語法，確保無論業務正常返回或拋出 RuntimeException，都能自動觸發 Lua 安全解鎖。</p>
+</blockquote>
+
+<h4 id="41-bad-example-classic-anti-pattern">4.1 Bad Example (Classic Anti-Pattern)</h4>
+
+<p>以下是日常程式碼審查中常見的 Anti-Pattern：</p>
+
+<div class="language-java highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nd">@Service</span>
+<span class="kd">public</span> <span class="kd">class</span> <span class="nc">BadOrderService</span> <span class="o">{</span>
+
+    <span class="nd">@Autowired</span>
+    <span class="kd">private</span> <span class="nc">StringRedisTemplate</span> <span class="n">redisTemplate</span><span class="o">;</span>
+
+    <span class="kd">public</span> <span class="kt">void</span> <span class="nf">processOrder</span><span class="o">(</span><span class="nc">String</span> <span class="n">orderId</span><span class="o">)</span> <span class="o">{</span>
+        <span class="nc">String</span> <span class="n">lockKey</span> <span class="o">=</span> <span class="s">"lock:order:"</span> <span class="o">+</span> <span class="n">orderId</span><span class="o">;</span>
+
+        <span class="c1">// Anti-Pattern 1: Missing expiration or non-atomic two-step setup</span>
+        <span class="nc">Boolean</span> <span class="n">ok</span> <span class="o">=</span> <span class="n">redisTemplate</span><span class="o">.</span><span class="na">opsForValue</span><span class="o">().</span><span class="na">setIfAbsent</span><span class="o">(</span><span class="n">lockKey</span><span class="o">,</span> <span class="s">"1"</span><span class="o">);</span>
+        <span class="k">if</span> <span class="o">(</span><span class="nc">Boolean</span><span class="o">.</span><span class="na">TRUE</span><span class="o">.</span><span class="na">equals</span><span class="o">(</span><span class="n">ok</span><span class="o">))</span> <span class="o">{</span>
+            <span class="k">try</span> <span class="o">{</span>
+                <span class="c1">// Prone to being skipped if an exception occurs before this line</span>
+                <span class="n">redisTemplate</span><span class="o">.</span><span class="na">expire</span><span class="o">(</span><span class="n">lockKey</span><span class="o">,</span> <span class="mi">10</span><span class="o">,</span> <span class="nc">TimeUnit</span><span class="o">.</span><span class="na">SECONDS</span><span class="o">);</span>
+                
+                <span class="c1">// Simulate time-consuming business logic</span>
+                <span class="nc">Thread</span><span class="o">.</span><span class="na">sleep</span><span class="o">(</span><span class="mi">15000</span><span class="o">);</span> 
+            <span class="o">}</span> <span class="k">catch</span> <span class="o">(</span><span class="nc">InterruptedException</span> <span class="n">e</span><span class="o">)</span> <span class="o">{</span>
+                <span class="nc">Thread</span><span class="o">.</span><span class="na">currentThread</span><span class="o">().</span><span class="na">interrupt</span><span class="o">();</span>
+            <span class="o">}</span> <span class="k">finally</span> <span class="o">{</span>
+                <span class="c1">// Anti-Pattern 2: Raw delete without ownership verification; risks deleting another Pod's lock</span>
+                <span class="n">redisTemplate</span><span class="o">.</span><span class="na">delete</span><span class="o">(</span><span class="n">lockKey</span><span class="o">);</span>
+            <span class="o">}</span>
+        <span class="o">}</span>
+    <span class="o">}</span>
+<span class="o">}</span>
+</code></pre></div></div>
+
+<hr />
+
+<h4 id="42-good-example-production-grade-autocloseable-distributed-lock-implementation">4.2 Good Example (Production-Grade <code class="language-plaintext highlighter-rouge">AutoCloseable</code> Distributed Lock Implementation)</h4>
+
+<p>以下是使用 <code class="language-plaintext highlighter-rouge">StringRedisTemplate</code> 封裝的完整、生產級 Java 分散式鎖元件：</p>
+
+<h5 id="1-lock-interface--implementation-redislockjava">1. Lock Interface &amp; Implementation (<code class="language-plaintext highlighter-rouge">RedisLock.java</code>)</h5>
+
+<div class="language-java highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kn">package</span> <span class="nn">com.example.lock</span><span class="o">;</span>
+
+<span class="kn">import</span> <span class="nn">org.springframework.data.redis.core.StringRedisTemplate</span><span class="o">;</span>
+<span class="kn">import</span> <span class="nn">org.springframework.data.redis.core.script.DefaultRedisScript</span><span class="o">;</span>
+
+<span class="kn">import</span> <span class="nn">java.time.Duration</span><span class="o">;</span>
+<span class="kn">import</span> <span class="nn">java.util.Collections</span><span class="o">;</span>
+<span class="kn">import</span> <span class="nn">java.util.UUID</span><span class="o">;</span>
+
+<span class="kd">public</span> <span class="kd">class</span> <span class="nc">RedisLock</span> <span class="kd">implements</span> <span class="nc">AutoCloseable</span> <span class="o">{</span>
+
+    <span class="kd">private</span> <span class="kd">static</span> <span class="kd">final</span> <span class="nc">String</span> <span class="no">UNLOCK_LUA_SCRIPT</span> <span class="o">=</span>
+            <span class="s">"if redis.call('get', KEYS[1]) == ARGV[1] then "</span> <span class="o">+</span>
+            <span class="s">"    return redis.call('del', KEYS[1]) "</span> <span class="o">+</span>
+            <span class="s">"else "</span> <span class="o">+</span>
+            <span class="s">"    return 0 "</span> <span class="o">+</span>
+            <span class="s">"end"</span><span class="o">;</span>
+
+    <span class="kd">private</span> <span class="kd">static</span> <span class="kd">final</span> <span class="nc">DefaultRedisScript</span><span class="o">&lt;</span><span class="nc">Long</span><span class="o">&gt;</span> <span class="no">UNLOCK_SCRIPT</span> <span class="o">=</span>
+            <span class="k">new</span> <span class="nc">DefaultRedisScript</span><span class="o">&lt;&gt;(</span><span class="no">UNLOCK_LUA_SCRIPT</span><span class="o">,</span> <span class="nc">Long</span><span class="o">.</span><span class="na">class</span><span class="o">);</span>
+
+    <span class="kd">private</span> <span class="kd">final</span> <span class="nc">StringRedisTemplate</span> <span class="n">redisTemplate</span><span class="o">;</span>
+    <span class="kd">private</span> <span class="kd">final</span> <span class="nc">String</span> <span class="n">lockKey</span><span class="o">;</span>
+    <span class="kd">private</span> <span class="kd">final</span> <span class="nc">String</span> <span class="n">lockValue</span><span class="o">;</span>
+    <span class="kd">private</span> <span class="kd">final</span> <span class="nc">Duration</span> <span class="n">leaseTime</span><span class="o">;</span>
+    <span class="kd">private</span> <span class="kt">boolean</span> <span class="n">locked</span> <span class="o">=</span> <span class="kc">false</span><span class="o">;</span>
+
+    <span class="kd">public</span> <span class="nf">RedisLock</span><span class="o">(</span><span class="nc">StringRedisTemplate</span> <span class="n">redisTemplate</span><span class="o">,</span> <span class="nc">String</span> <span class="n">lockKey</span><span class="o">,</span> <span class="nc">Duration</span> <span class="n">leaseTime</span><span class="o">)</span> <span class="o">{</span>
+        <span class="k">this</span><span class="o">.</span><span class="na">redisTemplate</span> <span class="o">=</span> <span class="n">redisTemplate</span><span class="o">;</span>
+        <span class="k">this</span><span class="o">.</span><span class="na">lockKey</span> <span class="o">=</span> <span class="n">lockKey</span><span class="o">;</span>
+        <span class="k">this</span><span class="o">.</span><span class="na">leaseTime</span> <span class="o">=</span> <span class="n">leaseTime</span><span class="o">;</span>
+        <span class="c1">// Generate a unique identifier (UUID) for each lock instance</span>
+        <span class="k">this</span><span class="o">.</span><span class="na">lockValue</span> <span class="o">=</span> <span class="no">UUID</span><span class="o">.</span><span class="na">randomUUID</span><span class="o">().</span><span class="na">toString</span><span class="o">();</span>
+    <span class="o">}</span>
+
+    <span class="cm">/**
+     * Attempts to acquire the lock with retry support.
+     */</span>
+    <span class="kd">public</span> <span class="kt">boolean</span> <span class="nf">tryLock</span><span class="o">(</span><span class="kt">long</span> <span class="n">waitTimeMs</span><span class="o">,</span> <span class="kt">long</span> <span class="n">retryIntervalMs</span><span class="o">)</span> <span class="kd">throws</span> <span class="nc">InterruptedException</span> <span class="o">{</span>
+        <span class="kt">long</span> <span class="n">deadline</span> <span class="o">=</span> <span class="nc">System</span><span class="o">.</span><span class="na">currentTimeMillis</span><span class="o">()</span> <span class="o">+</span> <span class="n">waitTimeMs</span><span class="o">;</span>
+
+        <span class="k">do</span> <span class="o">{</span>
+            <span class="c1">// Native single-command atomic lock acquisition: SET key value NX PX</span>
+            <span class="nc">Boolean</span> <span class="n">success</span> <span class="o">=</span> <span class="n">redisTemplate</span><span class="o">.</span><span class="na">opsForValue</span><span class="o">().</span><span class="na">setIfAbsent</span><span class="o">(</span>
+                    <span class="n">lockKey</span><span class="o">,</span>
+                    <span class="n">lockValue</span><span class="o">,</span>
+                    <span class="n">leaseTime</span>
+            <span class="o">);</span>
+
+            <span class="k">if</span> <span class="o">(</span><span class="nc">Boolean</span><span class="o">.</span><span class="na">TRUE</span><span class="o">.</span><span class="na">equals</span><span class="o">(</span><span class="n">success</span><span class="o">))</span> <span class="o">{</span>
+                <span class="k">this</span><span class="o">.</span><span class="na">locked</span> <span class="o">=</span> <span class="kc">true</span><span class="o">;</span>
+                <span class="k">return</span> <span class="kc">true</span><span class="o">;</span>
+            <span class="o">}</span>
+
+            <span class="k">if</span> <span class="o">(</span><span class="n">waitTimeMs</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="o">)</span> <span class="o">{</span>
+                <span class="k">break</span><span class="o">;</span>
+            <span class="o">}</span>
+
+            <span class="nc">Thread</span><span class="o">.</span><span class="na">sleep</span><span class="o">(</span><span class="n">retryIntervalMs</span><span class="o">);</span>
+        <span class="o">}</span> <span class="k">while</span> <span class="o">(</span><span class="nc">System</span><span class="o">.</span><span class="na">currentTimeMillis</span><span class="o">()</span> <span class="o">&lt;</span> <span class="n">deadline</span><span class="o">);</span>
+
+        <span class="k">return</span> <span class="kc">false</span><span class="o">;</span>
+    <span class="o">}</span>
+
+    <span class="cm">/**
+     * Safely releases the lock by verifying the UUID via a Lua script before deletion.
+     */</span>
+    <span class="kd">public</span> <span class="kt">boolean</span> <span class="nf">unlock</span><span class="o">()</span> <span class="o">{</span>
+        <span class="k">if</span> <span class="o">(!</span><span class="n">locked</span><span class="o">)</span> <span class="o">{</span>
+            <span class="k">return</span> <span class="kc">false</span><span class="o">;</span>
+        <span class="o">}</span>
+        <span class="k">try</span> <span class="o">{</span>
+            <span class="nc">Long</span> <span class="n">result</span> <span class="o">=</span> <span class="n">redisTemplate</span><span class="o">.</span><span class="na">execute</span><span class="o">(</span>
+                    <span class="no">UNLOCK_SCRIPT</span><span class="o">,</span>
+                    <span class="nc">Collections</span><span class="o">.</span><span class="na">singletonList</span><span class="o">(</span><span class="n">lockKey</span><span class="o">),</span>
+                    <span class="n">lockValue</span>
+            <span class="o">);</span>
+            <span class="k">return</span> <span class="n">result</span> <span class="o">!=</span> <span class="kc">null</span> <span class="o">&amp;&amp;</span> <span class="n">result</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="o">;</span>
+        <span class="o">}</span> <span class="k">finally</span> <span class="o">{</span>
+            <span class="k">this</span><span class="o">.</span><span class="na">locked</span> <span class="o">=</span> <span class="kc">false</span><span class="o">;</span>
+        <span class="o">}</span>
+    <span class="o">}</span>
+
+    <span class="cm">/**
+     * Implements AutoCloseable to support try-with-resources.
+     */</span>
+    <span class="nd">@Override</span>
+    <span class="kd">public</span> <span class="kt">void</span> <span class="nf">close</span><span class="o">()</span> <span class="o">{</span>
+        <span class="n">unlock</span><span class="o">();</span>
+    <span class="o">}</span>
+<span class="o">}</span>
+</code></pre></div></div>
+
+<h5 id="2-lock-manager-factory-distributedlockfactoryjava">2. Lock Manager Factory (<code class="language-plaintext highlighter-rouge">DistributedLockFactory.java</code>)</h5>
+
+<div class="language-java highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kn">package</span> <span class="nn">com.example.lock</span><span class="o">;</span>
+
+<span class="kn">import</span> <span class="nn">org.springframework.data.redis.core.StringRedisTemplate</span><span class="o">;</span>
+<span class="kn">import</span> <span class="nn">org.springframework.stereotype.Component</span><span class="o">;</span>
+
+<span class="kn">import</span> <span class="nn">java.time.Duration</span><span class="o">;</span>
+
+<span class="nd">@Component</span>
+<span class="kd">public</span> <span class="kd">class</span> <span class="nc">DistributedLockFactory</span> <span class="o">{</span>
+
+    <span class="kd">private</span> <span class="kd">final</span> <span class="nc">StringRedisTemplate</span> <span class="n">redisTemplate</span><span class="o">;</span>
+
+    <span class="kd">public</span> <span class="nf">DistributedLockFactory</span><span class="o">(</span><span class="nc">StringRedisTemplate</span> <span class="n">redisTemplate</span><span class="o">)</span> <span class="o">{</span>
+        <span class="k">this</span><span class="o">.</span><span class="na">redisTemplate</span> <span class="o">=</span> <span class="n">redisTemplate</span><span class="o">;</span>
+    <span class="o">}</span>
+
+    <span class="cm">/**
+     * Creates a new distributed lock instance.
+     *
+     * @param lockName  Name of the lock
+     * @param leaseTime Expiration time (TTL) of the lock
+     */</span>
+    <span class="kd">public</span> <span class="nc">RedisLock</span> <span class="nf">getLock</span><span class="o">(</span><span class="nc">String</span> <span class="n">lockName</span><span class="o">,</span> <span class="nc">Duration</span> <span class="n">leaseTime</span><span class="o">)</span> <span class="o">{</span>
+        <span class="k">return</span> <span class="k">new</span> <span class="nf">RedisLock</span><span class="o">(</span><span class="n">redisTemplate</span><span class="o">,</span> <span class="s">"lock:"</span> <span class="o">+</span> <span class="n">lockName</span><span class="o">,</span> <span class="n">leaseTime</span><span class="o">);</span>
+    <span class="o">}</span>
+<span class="o">}</span>
+</code></pre></div></div>
+
+<h5 id="3-business-caller-clean-try-with-resources-usage">3. Business Caller (Clean <code class="language-plaintext highlighter-rouge">try-with-resources</code> Usage)</h5>
+
+<div class="language-java highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nd">@Service</span>
+<span class="kd">public</span> <span class="kd">class</span> <span class="nc">OrderService</span> <span class="o">{</span>
+
+    <span class="kd">private</span> <span class="kd">static</span> <span class="kd">final</span> <span class="nc">Logger</span> <span class="n">log</span> <span class="o">=</span> <span class="nc">LoggerFactory</span><span class="o">.</span><span class="na">getLogger</span><span class="o">(</span><span class="nc">OrderService</span><span class="o">.</span><span class="na">class</span><span class="o">);</span>
+
+    <span class="nd">@Autowired</span>
+    <span class="kd">private</span> <span class="nc">DistributedLockFactory</span> <span class="n">lockFactory</span><span class="o">;</span>
+
+    <span class="kd">public</span> <span class="kt">void</span> <span class="nf">processOrder</span><span class="o">(</span><span class="nc">String</span> <span class="n">orderId</span><span class="o">)</span> <span class="o">{</span>
+        <span class="nc">RedisLock</span> <span class="n">lock</span> <span class="o">=</span> <span class="n">lockFactory</span><span class="o">.</span><span class="na">getLock</span><span class="o">(</span><span class="s">"order:"</span> <span class="o">+</span> <span class="n">orderId</span><span class="o">,</span> <span class="nc">Duration</span><span class="o">.</span><span class="na">ofSeconds</span><span class="o">(</span><span class="mi">10</span><span class="o">));</span>
+
+        <span class="k">try</span> <span class="o">{</span>
+            <span class="c1">// Attempt to acquire the lock: wait up to 2 seconds, retrying every 100ms</span>
+            <span class="k">if</span> <span class="o">(!</span><span class="n">lock</span><span class="o">.</span><span class="na">tryLock</span><span class="o">(</span><span class="mi">2000</span><span class="o">,</span> <span class="mi">100</span><span class="o">))</span> <span class="o">{</span>
+                <span class="n">log</span><span class="o">.</span><span class="na">warn</span><span class="o">(</span><span class="s">"Failed to acquire order lock; another request is currently processing: orderId={}"</span><span class="o">,</span> <span class="n">orderId</span><span class="o">);</span>
+                <span class="k">throw</span> <span class="k">new</span> <span class="nf">IllegalStateException</span><span class="o">(</span><span class="s">"System is busy, please try again later."</span><span class="o">);</span>
+            <span class="o">}</span>
+
+            <span class="c1">// Use try-with-resources to ensure safe automatic release upon exiting the critical section</span>
+            <span class="k">try</span> <span class="o">(</span><span class="n">lock</span><span class="o">)</span> <span class="o">{</span>
+                <span class="n">log</span><span class="o">.</span><span class="na">info</span><span class="o">(</span><span class="s">"Entered critical section, deducting stock and creating order: orderId={}"</span><span class="o">,</span> <span class="n">orderId</span><span class="o">);</span>
+                <span class="c1">// Core business logic</span>
+                <span class="n">executeDeductStockAndCreateOrder</span><span class="o">(</span><span class="n">orderId</span><span class="o">);</span>
+                <span class="n">log</span><span class="o">.</span><span class="na">info</span><span class="o">(</span><span class="s">"Business processing completed, exiting critical section."</span><span class="o">);</span>
+            <span class="o">}</span>
+
+        <span class="o">}</span> <span class="k">catch</span> <span class="o">(</span><span class="nc">InterruptedException</span> <span class="n">e</span><span class="o">)</span> <span class="o">{</span>
+            <span class="nc">Thread</span><span class="o">.</span><span class="na">currentThread</span><span class="o">().</span><span class="na">interrupt</span><span class="o">();</span>
+            <span class="n">log</span><span class="o">.</span><span class="na">error</span><span class="o">(</span><span class="s">"Lock acquisition interrupted: orderId={}"</span><span class="o">,</span> <span class="n">orderId</span><span class="o">,</span> <span class="n">e</span><span class="o">);</span>
+        <span class="o">}</span>
+    <span class="o">}</span>
+<span class="o">}</span>
+</code></pre></div></div>
+
+<hr />
+
+<h4 id="43-practical-comparison-matrix">4.3 Practical Comparison Matrix</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th style="text-align: left">評估維度</th>
+      <th style="text-align: left">Bad Example (<code class="language-plaintext highlighter-rouge">setIfAbsent</code> + <code class="language-plaintext highlighter-rouge">delete</code>)</th>
+      <th style="text-align: left">Good Example (<code class="language-plaintext highlighter-rouge">SET NX PX</code> + Lua + <code class="language-plaintext highlighter-rouge">AutoCloseable</code>)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left"><strong>加鎖原子性</strong></td>
+      <td style="text-align: left">差（<code class="language-plaintext highlighter-rouge">setIfAbsent</code> 與 <code class="language-plaintext highlighter-rouge">expire</code> 拆開呼叫）</td>
+      <td style="text-align: left">優（原生原子性 <code class="language-plaintext highlighter-rouge">setIfAbsent(k, v, timeout)</code>）</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><strong>死鎖防護</strong></td>
+      <td style="text-align: left">弱（若在設置過期時間前 Pod Crash 則永久死鎖）</td>
+      <td style="text-align: left">強（TTL 隨同寫入，保證過期釋放）</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><strong>解鎖安全性</strong></td>
+      <td style="text-align: left">零防護（裸 <code class="language-plaintext highlighter-rouge">delete</code> 會誤刪他人持有的鎖）</td>
+      <td style="text-align: left">安全（Lua 核對 UUID Token 相符才刪除）</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><strong>例外安全性</strong></td>
+      <td style="text-align: left">容易因 Exception 遺漏釋放</td>
+      <td style="text-align: left">透過 <code class="language-plaintext highlighter-rouge">AutoCloseable</code> 保證任何情況自動釋放</td>
+    </tr>
+  </tbody>
+</table>
+
+<hr />
+
+<h3 id="5-advanced-challenges--trade-offs">5. Advanced Challenges &amp; Trade-offs</h3>
+
+<blockquote class="block-warning">
+  <p><strong>工程思維</strong>：<code class="language-plaintext highlighter-rouge">SET NX PX</code> + Lua 解決了 95% 的一般並發場景，但面對超長業務執行的「鎖續約」以及主從架構的「非同步複製延遲」，我們需要清楚理解其極限。</p>
+</blockquote>
+
+<h4 id="51-execution-time--ttl-watchdog-lock-renewal-mechanism">5.1 Execution Time &gt; TTL: Watchdog Lock Renewal Mechanism</h4>
+
+<p>雖然我們設定了合理的 TTL，但若業務遭遇未預期的長 I/O 阻塞或 JVM 嚴重 GC，鎖依然會提前過期。</p>
+
+<p>為解決此問題，Java 生態著名的 <strong>Redisson</strong> 框架引入了 <strong>Watchdog（看門狗）</strong> 機制：</p>
+<ol>
+  <li>當加鎖成功且未手動指定 leaseTime 時，Redisson 預設給予 30 秒 TTL。</li>
+  <li>背景啟動一個基於 Netty <code class="language-plaintext highlighter-rouge">HashedWheelTimer</code> 的守護定時任務，每隔 <code class="language-plaintext highlighter-rouge">TTL / 3</code>（即 10 秒）向 Redis 發送續約 Lua 腳本（<code class="language-plaintext highlighter-rouge">pexpire</code>）。</li>
+  <li>只要業務執行緒仍在運行，鎖就會被不斷延長；一旦業務完成解鎖或 Pod 崩潰，Watchdog 停止運作，鎖將在 30 秒後自然過期。</li>
+</ol>
+
+<pre><code class="language-mermaid">%%{init: {'themeVariables': { 'fontSize': '16px' }}}%%
+sequenceDiagram
+    autonumber
+    participant Thread as Business Thread
+    participant WD as Background Watchdog (Timer)
+    participant Redis as Redis Server
+
+    Thread-&gt;&gt;Redis: SET lock uuid NX PX 30000 (Lock acquired)
+    Thread-&gt;&gt;WD: Start renewal timer (triggers every 10s)
+    Note over Thread: Executing long-running task...
+    
+    loop While business logic is running
+        WD-&gt;&gt;Redis: PEXPIRE lock 30000 (Reset TTL to 30s)
+        Redis--&gt;&gt;WD: 1 (Renewal successful)
+    end
+
+    Thread-&gt;&gt;Redis: Execute Lua safe unlock
+    Thread-&gt;&gt;WD: Stop timer task
+</code></pre>
+
+<hr />
+
+<h4 id="52-dual-locking-issue-caused-by-redis-asynchronous-master-slave-replication">5.2 Dual-Locking Issue Caused by Redis Asynchronous Master-Slave Replication</h4>
+
+<p>Redis 的主從複製（Replication）是 <strong>非同步（Asynchronous）</strong> 的。這在故障切換（Failover）時會引發邊界風險：</p>
+
+<pre><code class="language-mermaid">%%{init: {'themeVariables': { 'fontSize': '16px' }}}%%
+sequenceDiagram
+    autonumber
+    actor A as Pod A
+    actor B as Pod B
+    participant Master as Redis Master
+    participant Slave as Redis Replica (Slave)
+
+    A-&gt;&gt;Master: 1. SET lock uuid_a NX PX 30000
+    Master--&gt;&gt;A: OK (Pod A acquires lock)
+    Note over Master: Master crashes before replicating the key to Slave
+    Note over Slave: Sentinel / Cluster promotes Slave to new Master
+    B-&gt;&gt;Slave: 2. SET lock uuid_b NX PX 30000 (Requests lock from new Master)
+    Slave--&gt;&gt;B: OK (Pod B also acquires lock)
+    Note over A,B: Both Pods hold the same lock in the critical section simultaneously
+</code></pre>
+
+<blockquote class="block-warning">
+  <p><strong>關於 Redlock 演算法與爭論</strong>：
+為了解決主從切換帶來的安全性漏洞，Redis 官方提出了 <strong>Redlock 演算法</strong>（向 N 個獨立 Master 以多數決 Quorum 加鎖）。隨後分散式系統權威 <strong>Martin Kleppmann</strong> 撰文指出，在非同步網路、時鐘漂移（Clock Drift）與 JVM GC 停頓下，Redlock 依然無法提供嚴格的正確性保證。</p>
+</blockquote>
+
+<h4 id="practical-selection-recommendations">Practical Selection Recommendations</h4>
+<ul>
+  <li><strong>一般高並發業務（容許極罕見並發重複，追求高吞吐與極低延遲）</strong>：
+<strong>Redis <code class="language-plaintext highlighter-rouge">SET NX PX</code> + Lua 腳本</strong>（或直接採用 Redisson <code class="language-plaintext highlighter-rouge">RLock</code>）是最佳平衡解。</li>
+  <li><strong>嚴格金融級業務（絕對不容許任何重複執行，如金流對帳、資金轉帳）</strong>：
+應採用基於 Raft / Paxos 強一致性共識協定的協調者（如 <strong>etcd</strong>、<strong>ZooKeeper</strong>），或在資料庫層搭配樂觀鎖（<code class="language-plaintext highlighter-rouge">WHERE version = @old_version</code>）做最終資料校驗。</li>
+</ul>
+
+<hr />
+
+<h3 id="6-conclusion--next-steps">6. Conclusion &amp; Next Steps</h3>
+
+<blockquote class="block-tip">
+  <p><strong>總結</strong>：使用 Redis 實作分散式鎖時，務必遵守三大鐵律：</p>
+  <ol>
+    <li><strong>原子加鎖</strong>：使用原生 <code class="language-plaintext highlighter-rouge">SET key value NX PX</code>（Spring 的 <code class="language-plaintext highlighter-rouge">setIfAbsent(k, v, timeout)</code>），拒絕拆分呼叫。</li>
+    <li><strong>安全解鎖</strong>：搭配專屬 UUID Token 與 Lua 腳本，核對身分後才刪除，拒絕裸 <code class="language-plaintext highlighter-rouge">delete()</code>。</li>
+    <li><strong>防禦性設計</strong>：善用 Java <code class="language-plaintext highlighter-rouge">AutoCloseable</code> 保證解鎖；若專案有複雜的重入鎖、公平鎖或自動續約需求，可進一步引入成熟的 <strong>Redisson</strong> 框架。</li>
+  </ol>
+</blockquote>
+
+<blockquote class="block-warning">
+  <p>後續可以延伸研究的方向：</p>
+  <ol>
+    <li><strong>Redisson 原始碼解析</strong>：深入理解 Netty 時間輪 Watchdog 與可重入鎖（Hash 結構）的 Lua 實作。</li>
+    <li><strong>ZooKeeper / etcd 分散式鎖對比</strong>：學習基於 Ephemeral Sequential Node 與 Lease 租約的 CP 強一致鎖。</li>
+    <li><strong>資料庫樂觀鎖與分散式鎖的雙層防禦架構</strong>。</li>
+  </ol>
+</blockquote>
+
+<hr />
+
+<h3 id="references">References</h3>
+
+<ul>
+  <li><a href="https://redis.io/docs/latest/develop/use/patterns/distributed-locks/">Redis Official Documentation: Distributed Locks with Redis</a></li>
+  <li><a href="https://docs.spring.io/spring-data/redis/reference/redis/template.html">Spring Data Redis Documentation: RedisTemplate</a></li>
+  <li><a href="https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html">Martin Kleppmann: How to do distributed locking (2016)</a></li>
+  <li><a href="http://antirez.com/news/101">Salvatore Sanfilippo (antirez): Is Redlock safe? (2016)</a></li>
+  <li><a href="https://redisson.org/">Redisson Official Documentation</a></li>
+</ul>
+
+<hr />
+
+<blockquote class="block-warning">
+  <h5 id="last-edit">Last Edit</h5>
+  <p>09-08-2026 23:30</p>
+</blockquote>
+</section>
+            </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div></div>
+        <div class="normal">
+            <section class="normal">
+                
+                <i class="fa fa-eye"></i>
+                <span id="page-hit-tracker"></span>, 
+                <i class="fa fa-archive"></i>
+                
+                software,
+                
+                redis,
+                
+                java,
+                
+                distributed-systems,
+                
+                concurrency
+                
+                
+            </section>
+        </div>
+    </div>
+<script async src="https://www2.cs.ccu.edu.tw/~xbs112m/tracker.php"></script>
+</div>
+
+<!-- introduce mathjax support -->
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [ ['$', '$'], ['\\(', '\\)'] ]
+  },
+  svg: {
+    fontCache: 'global'
+  }
+};
+</script>
+<script
+  type="text/javascript" id="MathJax-script" async
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">
+</script>
+
+
+<!-- introduce per-page mermaid support -->
+
+    <script>
+    function render_mermaid() {
+        mermaid.initialize({
+            startOnLoad: false,
+            theme: "default",
+        });
+        window.mermaid.init(undefined, document.querySelectorAll('.language-mermaid'));
+    }
+
+    function initialize_mermaid() {
+        if (document.readyState === "loading") {
+            // Loading hasn't finished yet
+            document.addEventListener("DOMContentLoaded", render_mermaid);
+        } else {
+            // `DOMContentLoaded` has already fired
+            render_mermaid();
+        }
+    }
+
+    if (window.mermaid_script && window.mermaid) {
+        initialize_mermaid();
+    } else {
+        window.mermaid_script = document.createElement("script");
+        mermaid_script.onload = initialize_mermaid;
+        document.head.appendChild(mermaid_script);
+        mermaid_script.defer = true;
+        mermaid_script.id = 'mermaid-script';
+        mermaid_script.src = 'https://unpkg.com/mermaid@10.4.0/dist/mermaid.min.js';
+    }
+</script>
+
+
+
+<!-- introduce mathjax support -->
+<script>
+    function fixes_chrome_anchors() {
+        let chrome = /Chrome/.test(navigator.userAgent) && /Google Inc/.test(navigator.vendor);
+        if (window.location.hash && chrome) {
+            setTimeout(function () {
+                var hash = window.location.hash;
+                window.location.hash = "";
+                window.location.hash = hash;
+            }, 300);
+        }
+    }
+
+    if (document.readyState === "loading") {
+        // Loading hasn't finished yet
+        document.addEventListener("DOMContentLoaded", fixes_chrome_anchors);
+    } else {
+        // `DOMContentLoaded` has already fired
+        fixes_chrome_anchors();
+    }
+</script>
+
+<!-- customize line 38-50 swap next previous-->
+                    
+                        <a href="/jekyll/2026-12-09-ChirpStack_Gateway_Bridge_introduction.html" class="navigation navigation-prev navigation-unique" aria-label="Previous page: Note | Exception Handling Best Practices">
+                            <i class="fa fa-angle-left"></i>
+                        </a>
+                    
+
+                    
+                        <a href="/jekyll/2026-09-03-Exception_Practices.html" class="navigation navigation-next navigation-unique" aria-label="Next page: IoT | ChirpStack Gateway Bridge Introduction">
+                            <i class="fa fa-angle-right"></i>
+                        </a>
+                    
+                </div>
+            </div>
+
+            <script>
+            var gitbook = gitbook || [];
+            gitbook.push(function() {
+                gitbook.page.hasChanged({
+    "page": {
+        "title": "Introduction",
+        "level": "1.1",
+        "depth": 1,
+        
+        "next": {
+            "title": "IoT | ChirpStack Gateway Bridge Introduction",
+            "level": "1.2",
+            "depth": 1,
+            "path": "_posts/2026/2026-12-09-ChirpStack_Gateway_Bridge_introduction.md",
+            "ref": "_posts/2026/2026-12-09-ChirpStack_Gateway_Bridge_introduction.md",
+            "articles": []
+        },
+        
+        "dir": "ltr"
+    },    "config": {
+        "plugins": ["fontsettings", "highlight", "livereload", "lunr", "search", "sharing", "theme-default", "livereload"],
+        "styles": {
+            "ebook": "styles/ebook.css",
+            "epub": "styles/epub.css",
+            "mobi": "styles/mobi.css",
+            "pdf": "styles/pdf.css",
+            "print": "styles/print.css",
+            "website": "styles/website.css"
+        },
+        "pluginsConfig": {
+            "expandable-chapter-small2": {
+                "articlesExpand": true,
+            },
+            "fontsettings": {
+                "family": "sans",
+                "size": 1,
+                "theme": "white"
+            },
+            "highlight": {},
+            "livereload": {},
+            "lunr": {
+                "ignoreSpecialCharacters": false,
+                "maxIndexSize": 1000000
+            },
+            "search": {},            "sharing": {
+                "facebook": false,
+
+                "google": false,
+
+                "github": true,
+              
+                "github_link": "https://github.com",
+              
+
+                "telegram": false,
+                "telegram_link": "https://t.me",
+
+                "instapaper": false,
+
+                "twitter": false,
+              
+
+                "vk": false,
+
+                "weibo": false,
+
+                // "all": ["facebook", "google", "twitter", "weibo", "instapaper", "github", "telegram"]
+            },
+"theme-default": {
+                "showLevel": false,
+                "styles": {
+                    "ebook": "styles/ebook.css",
+                    "epub": "styles/epub.css",
+                    "mobi": "styles/mobi.css",
+                    "pdf": "styles/pdf.css",
+                    "print": "styles/print.css",
+                    "website": "styles/website.css"
+                }
+            },
+        },
+        "theme": "default",
+        "author": "Tao He",
+        "pdf": {
+            "pageNumbers": true,
+            "fontSize": 12,
+            "fontFamily": "Arial",
+            "paperSize": "a4",
+            "chapterMark": "pagebreak",
+            "pageBreaksBefore": "/",
+            "margin": {
+                "right": 62,
+                "left": 62,
+                "top": 56,
+                "bottom": 56
+            }
+        },
+        "structure": {
+            "langs": "LANGS.md",
+            "readme": "Home.md",
+        },
+        "variables": {},
+        "title": "Home",
+        "language": "en",
+        "gitbook": "*"
+    },
+    "file": {
+        "path": "_posts/2026/2026-09-08-Redis_NX_PX_introduction.md",
+        "mtime": "2026-09-08 00:00:00 +0000",
+        "type": "markdown"
+    },
+    "gitbook": {
+        "version": "3.2.3",
+        "time": "2026-12-09 15:01:23 +0000"
+    },
+    "basePath": "",
+    "book": {
+        "language": ""
+    }
+});
+            });
+            </script>
+        </div><script src="/assets/gitbook/gitbook.js"></script>
+<script src="/assets/gitbook/theme.js"></script>
+
+<script src="/assets/gitbook/gitbook-plugin-back-to-top-button/plugin.js"></script>
+<script src="/assets/gitbook/gitbook-plugin-copy-code-button/toggle.js"></script>
+<script src="/assets/gitbook/gitbook-plugin-expandable-chapters-small2/expandable-chapters-small.js"></script>
+<script src="/assets/gitbook/gitbook-plugin-fontsettings/fontsettings.js"></script>
+<script src="/assets/gitbook/gitbook-plugin-search-pro/jquery.mark.min.js"></script>
+<script src="/assets/gitbook/gitbook-plugin-search-pro/search.js"></script>
+<script src="/assets/gitbook/gitbook-plugin-sharing/buttons.js"></script>
+<script src="/assets/gitbook/gitbook-plugin-splitter/splitter.js"></script>
+
+<!--
+<script src="../gitbook/gitbook-plugin-lunr/lunr.min.js"></script>
+<script src="../gitbook/gitbook-plugin-lunr/search-lunr.js"></script>
+<script src="../gitbook/gitbook-plugin-search/search-engine.js"></script>
+<script src="../gitbook/gitbook-plugin-search/search.js"></script>
+-->
+
+</body>
+</html>

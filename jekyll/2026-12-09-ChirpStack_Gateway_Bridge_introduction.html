@@ -1,0 +1,1775 @@
+<!DOCTYPE HTML>
+<html lang="en" >
+    <head><meta charset="UTF-8">
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type">
+<meta name="google-site-verification" content="MrJpPCJ8htzZlGpC1wo97QA1_XWns05Ez0LBsW3wj3I" /><title>IoT | ChirpStack Gateway Bridge Introduction · Home</title><meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<meta name="description" content="Build Jekyll site with the GitBook style.
+"><meta name="generator" content="Jekyll (using style of GitBook 3.2.3)"><meta name="author" content="Benson Hsu"><link rel="stylesheet" href="/assets/gitbook/style.css">
+<link rel="stylesheet" href="/assets/gitbook/gitbook-plugin-back-to-top-button/plugin.css">
+<link rel="stylesheet" href="/assets/gitbook/gitbook-plugin-expandable-chapters-small2/expandable-chapters-small.css">
+<link rel="stylesheet" href="/assets/gitbook/gitbook-plugin-fontsettings/website.css">
+<link rel="stylesheet" href="/assets/gitbook/gitbook-plugin-search-pro/search.css">
+<link rel="stylesheet" href="/assets/gitbook/gitbook-plugin-splitter/splitter.css">
+
+<link rel="stylesheet" href="/assets/gitbook/rouge/colorful.css">
+
+<link rel="stylesheet" href="/assets/gitbook/custom.css">
+<link rel="stylesheet" href="/assets/gitbook/custom-local.css">
+
+<meta name="HandheldFriendly" content="true"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="apple-touch-icon-precomposed" sizes="152x152" href="/assets/gitbook/images/apple-touch-icon-precomposed-152.png">
+<link rel="shortcut icon" href="/assets/gitbook/images/favicon.ico" type="image/x-icon">
+
+
+
+
+            <link rel="prev" href="/jekyll/2026-09-08-Redis_NX_PX_introduction.html" />
+        
+
+        
+    </head>
+    <body>
+        <div class="book"><div class="book-summary">
+    <script type="text/javascript">
+        // Fixes the page links scroll problem on both desktop and mobile browsers
+        function pageScrollToTop(element) {
+            // both mobile and non-mobile
+            $('div.body-inner').animate({scrollTop: 0});
+            $(element).parent().find('li>ul>li').removeClass('active');
+            return true;  // propagate
+        }
+        // Fixes the anchor links scroll problem on mobile browsers
+        function mobilePageScrollToAnchor(element) {
+            $(element).closest('li.chapter').find('ul>li').removeClass('active');
+            $(element).parent().addClass('active');
+            if ($(document).width() <= 1240) {
+                $('div.body-inner').animate({scrollTop: $($(element).attr('href')).get(0).offsetTop});
+            }
+            return true;
+        }
+    </script>
+
+    <nav role="navigation">
+        <div id="book-search-input" role="search">
+            <input type="text" placeholder="Type to search" />
+        </div>
+        <div id="book-search-input-link" role="search">
+            <a href="/assets/search.html">Click to Search</a>
+        </div>
+        <ul class="summary">
+            
+            <li class="chapter" data-level="1.1" data-path="">
+            
+                <a href="/" onclick="pageScrollToTop(this)">
+                    Home
+                </a>
+            </li>
+
+            <li class="divider"></li>
+
+            
+                <!-- <p>pages</p> -->
+                
+                    
+
+                    
+
+                    
+                
+            
+                <!-- <p>posts</p> -->
+                
+                    
+
+                    
+                        
+                        <li class="chapter active" data-level="1.2" data-path="/jekyll/2026-12-09-ChirpStack_Gateway_Bridge_introduction.html">
+                        
+                            <a href="/jekyll/2026-12-09-ChirpStack_Gateway_Bridge_introduction.html" onclick="pageScrollToTop(this)">
+                                IoT | ChirpStack Gateway Bridge Introduction
+                            </a>
+                            
+                                
+                                    <ul><li><a href="#1-why-do-we-need-a-gateway-bridge" onclick="mobilePageScrollToAnchor(this)" >1. Why Do We Need a Gateway Bridge?</a></li><li><a href="#2-deployment-topologies-edge-vs-cloud" onclick="mobilePageScrollToAnchor(this)" >2. Deployment Topologies: Edge vs. Cloud</a></li><li><a href="#3-southbound-protocols-gateway--gateway-bridge" onclick="mobilePageScrollToAnchor(this)" >3. Southbound Protocols: Gateway → Gateway Bridge</a></li><li><a href="#4-northbound-protocols-gateway-bridge--mqtt-broker--chirpstack" onclick="mobilePageScrollToAnchor(this)" >4. Northbound Protocols: Gateway Bridge → MQTT Broker → ChirpStack</a></li><li><a href="#5-chirpstack-gateway-bridge-vs-chirpstack-mqtt-forwarder" onclick="mobilePageScrollToAnchor(this)" >5. ChirpStack Gateway Bridge vs. ChirpStack MQTT Forwarder</a></li><li><a href="#6-conclusion" onclick="mobilePageScrollToAnchor(this)" >6. Conclusion</a></li><li><a href="#reference" onclick="mobilePageScrollToAnchor(this)" >Reference</a></li></ul>
+
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2026-09-08-Redis_NX_PX_introduction.html">
+                        
+                            <a href="/jekyll/2026-09-08-Redis_NX_PX_introduction.html" onclick="pageScrollToTop(this)">
+                                Backend | Redis Distributed Lock with NX PX in Java
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2026-09-03-Exception_Practices.html">
+                        
+                            <a href="/jekyll/2026-09-03-Exception_Practices.html" onclick="pageScrollToTop(this)">
+                                Note | Exception Handling Best Practices
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2026-07-08-MQTT_introduction.html">
+                        
+                            <a href="/jekyll/2026-07-08-MQTT_introduction.html" onclick="pageScrollToTop(this)">
+                                IoT | MQTT Introduction
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2026-06-11-nextauth.html">
+                        
+                            <a href="/jekyll/2026-06-11-nextauth.html" onclick="pageScrollToTop(this)">
+                                Note | NextAuth &amp; OIDC Practical Example
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2026-06-09-SSO_introduction.html">
+                        
+                            <a href="/jekyll/2026-06-09-SSO_introduction.html" onclick="pageScrollToTop(this)">
+                                Note | SSO Introduction
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2026-03-31-database_scale_out.html">
+                        
+                            <a href="/jekyll/2026-03-31-database_scale_out.html" onclick="pageScrollToTop(this)">
+                                Backend | Database Scale Out
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2026-02-05-swagger.html">
+                        
+                            <a href="/jekyll/2026-02-05-swagger.html" onclick="pageScrollToTop(this)">
+                                Backend | Swagger
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2026-02-02-inversion_of_control.html">
+                        
+                            <a href="/jekyll/2026-02-02-inversion_of_control.html" onclick="pageScrollToTop(this)">
+                                Pattern | Inversion of Control
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2026-01-29-the_12_factor_app.html">
+                        
+                            <a href="/jekyll/2026-01-29-the_12_factor_app.html" onclick="pageScrollToTop(this)">
+                                Backend | The 12-Factor App
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2026-01-26-ACPI_States.html">
+                        
+                            <a href="/jekyll/2026-01-26-ACPI_States.html" onclick="pageScrollToTop(this)">
+                                Note | ACPI States
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2026-01-24-BIOS_introduction.html">
+                        
+                            <a href="/jekyll/2026-01-24-BIOS_introduction.html" onclick="pageScrollToTop(this)">
+                                Note | BIOS Introduction
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2026-01-17-I2C_introduction.html">
+                        
+                            <a href="/jekyll/2026-01-17-I2C_introduction.html" onclick="pageScrollToTop(this)">
+                                Note | I2C Introduction
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2025-11-21-llvm_cpu0_create_backend.html">
+                        
+                            <a href="/jekyll/2025-11-21-llvm_cpu0_create_backend.html" onclick="pageScrollToTop(this)">
+                                LLVM | CPU0 Create Backend Machine
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2025-11-20-tablegen_introduction.html">
+                        
+                            <a href="/jekyll/2025-11-20-tablegen_introduction.html" onclick="pageScrollToTop(this)">
+                                LLVM | TableGen Introduction
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2025-11-14-computer_organization_pipeline_hazards.html">
+                        
+                            <a href="/jekyll/2025-11-14-computer_organization_pipeline_hazards.html" onclick="pageScrollToTop(this)">
+                                Computer Organization | Pipelines Hazards
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2025-11-12-computer_organization_pipeline.html">
+                        
+                            <a href="/jekyll/2025-11-12-computer_organization_pipeline.html" onclick="pageScrollToTop(this)">
+                                Computer Organization | Pipelines
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2025-09-21-Resource_Acquisition_Is_Initialization.html">
+                        
+                            <a href="/jekyll/2025-09-21-Resource_Acquisition_Is_Initialization.html" onclick="pageScrollToTop(this)">
+                                C++ | Resource Acquisition Is Initialization (RAII)
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2025-09-13-Big_Number_Multiplication.html">
+                        
+                            <a href="/jekyll/2025-09-13-Big_Number_Multiplication.html" onclick="pageScrollToTop(this)">
+                                Algorithm | Big Number Multiplication
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2025-08-09-how_do_cpp_compiler_gen_exe_file.html">
+                        
+                            <a href="/jekyll/2025-08-09-how_do_cpp_compiler_gen_exe_file.html" onclick="pageScrollToTop(this)">
+                                C++ | How C++ Compiler Generates Executable File
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2025-03-21-fluent_interface.html">
+                        
+                            <a href="/jekyll/2025-03-21-fluent_interface.html" onclick="pageScrollToTop(this)">
+                                Pattern | Fluent Interface
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2024-10-17-KLEE_symbolic_execution.html">
+                        
+                            <a href="/jekyll/2024-10-17-KLEE_symbolic_execution.html" onclick="pageScrollToTop(this)">
+                                Paper | KLEE: Introducing Symbolic Execution
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2024-07-28-parallel_and_distributed_systems_introduction.html">
+                        
+                            <a href="/jekyll/2024-07-28-parallel_and_distributed_systems_introduction.html" onclick="pageScrollToTop(this)">
+                                PDS | Introduction of Parallel and Distributed Systems
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekylls/2024-06-21-competitive_paging_algorithm.html">
+                        
+                            <a href="/jekylls/2024-06-21-competitive_paging_algorithm.html" onclick="pageScrollToTop(this)">
+                                Algorithm | Competitive Paging Algorithm
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekylls/2024-06-09-arch_user_repository.html">
+                        
+                            <a href="/jekylls/2024-06-09-arch_user_repository.html" onclick="pageScrollToTop(this)">
+                                Note | Arch User Repository
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekylls/2024-04-09-hirschbergs_algorithm.html">
+                        
+                            <a href="/jekylls/2024-04-09-hirschbergs_algorithm.html" onclick="pageScrollToTop(this)">
+                                Algorithm | Hirschberg&#39;s Algorithm
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekylls/2024-03-08-ANTLR_guide.html">
+                        
+                            <a href="/jekylls/2024-03-08-ANTLR_guide.html" onclick="pageScrollToTop(this)">
+                                Compiler | ANTLR Guide
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekylls/2024-03-06-arch_linux_installation.html">
+                        
+                            <a href="/jekylls/2024-03-06-arch_linux_installation.html" onclick="pageScrollToTop(this)">
+                                Note | Arch Linux Installation
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekylls/2024-03-01-maven_multi_module_project.html">
+                        
+                            <a href="/jekylls/2024-03-01-maven_multi_module_project.html" onclick="pageScrollToTop(this)">
+                                Note | Apache Maven Multi-Module Project Guide
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2024-02-03-storage_and_file_system.html">
+                        
+                            <a href="/jekyll/2024-02-03-storage_and_file_system.html" onclick="pageScrollToTop(this)">
+                                OS | Storage and File System
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekylls/2024-01-05-debian_btrfs.html">
+                        
+                            <a href="/jekylls/2024-01-05-debian_btrfs.html" onclick="pageScrollToTop(this)">
+                                Note | Using btrfs on Debian
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekylls/2023-12-26-code_generation.html">
+                        
+                            <a href="/jekylls/2023-12-26-code_generation.html" onclick="pageScrollToTop(this)">
+                                Compiler | Code Generation (Unfinished)
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2023-12-23-virtual_memory.html">
+                        
+                            <a href="/jekyll/2023-12-23-virtual_memory.html" onclick="pageScrollToTop(this)">
+                                OS | Virtual Memory
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2023-12-20-system_testing.html">
+                        
+                            <a href="/jekyll/2023-12-20-system_testing.html" onclick="pageScrollToTop(this)">
+                                Testing | System Testing
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2023-12-12-mutation_testing.html">
+                        
+                            <a href="/jekyll/2023-12-12-mutation_testing.html" onclick="pageScrollToTop(this)">
+                                Testing | Mutation Testing
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2023-12-10-main_memory.html">
+                        
+                            <a href="/jekyll/2023-12-10-main_memory.html" onclick="pageScrollToTop(this)">
+                                OS | Main Memory
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2023-12-09-class_level_testing.html">
+                        
+                            <a href="/jekyll/2023-12-09-class_level_testing.html" onclick="pageScrollToTop(this)">
+                                Testing | Class-Level Unit Testing
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekylls/2023-11-29-semantic_analysis.html">
+                        
+                            <a href="/jekylls/2023-11-29-semantic_analysis.html" onclick="pageScrollToTop(this)">
+                                Compiler | Semantic Analysis Notes
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2023-11-28-test_coverage_criteria.html">
+                        
+                            <a href="/jekyll/2023-11-28-test_coverage_criteria.html" onclick="pageScrollToTop(this)">
+                                Note | Test Coverage Criteria
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2023-11-25-method_level_structural_unit_testing.html">
+                        
+                            <a href="/jekyll/2023-11-25-method_level_structural_unit_testing.html" onclick="pageScrollToTop(this)">
+                                Testing | Method-Level Structural Unit Testing
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2023-11-24-deadlock.html">
+                        
+                            <a href="/jekyll/2023-11-24-deadlock.html" onclick="pageScrollToTop(this)">
+                                OS | Deadlock
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2023-11-23-based_on_clp_testcases.html">
+                        
+                            <a href="/jekyll/2023-11-23-based_on_clp_testcases.html" onclick="pageScrollToTop(this)">
+                                Testing | Based on CLP Testcases
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2023-11-09-synchronization.html">
+                        
+                            <a href="/jekyll/2023-11-09-synchronization.html" onclick="pageScrollToTop(this)">
+                                OS | Synchronization (Unfinished)
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2023-10-28-method_level_function_unit_testing.html">
+                        
+                            <a href="/jekyll/2023-10-28-method_level_function_unit_testing.html" onclick="pageScrollToTop(this)">
+                                Testing | Method-Level Functional Unit Testing
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekylls/2023-10-26-syntax_analysis.html">
+                        
+                            <a href="/jekylls/2023-10-26-syntax_analysis.html" onclick="pageScrollToTop(this)">
+                                Compiler | Syntax Analysis Notes
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2023-10-19-cpu_scheduler.html">
+                        
+                            <a href="/jekyll/2023-10-19-cpu_scheduler.html" onclick="pageScrollToTop(this)">
+                                OS | CPU Scheduler
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2023-10-18-process_thread.html">
+                        
+                            <a href="/jekyll/2023-10-18-process_thread.html" onclick="pageScrollToTop(this)">
+                                OS | Process and Thread
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2023-10-17-container_of.html">
+                        
+                            <a href="/jekyll/2023-10-17-container_of.html" onclick="pageScrollToTop(this)">
+                                Note | Linux Kernel Macro container_of &amp; offsetof
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2023-10-10-test_case_generation.html">
+                        
+                            <a href="/jekyll/2023-10-10-test_case_generation.html" onclick="pageScrollToTop(this)">
+                                Testing | Test Case Generation
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2023-10-09-operating_system_structure.html">
+                        
+                            <a href="/jekyll/2023-10-09-operating_system_structure.html" onclick="pageScrollToTop(this)">
+                                OS | Operating System Structure
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2023-09-23-software_testing_introduction.html">
+                        
+                            <a href="/jekyll/2023-09-23-software_testing_introduction.html" onclick="pageScrollToTop(this)">
+                                Testing | Software Testing Introduction
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekylls/2023-09-21-lexical_analysis.html">
+                        
+                            <a href="/jekylls/2023-09-21-lexical_analysis.html" onclick="pageScrollToTop(this)">
+                                Compiler | Lexical Analysis Notes
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2023-09-20-compiler_introduction.html">
+                        
+                            <a href="/jekyll/2023-09-20-compiler_introduction.html" onclick="pageScrollToTop(this)">
+                                Compiler | Compilers Introduction
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2023-09-12-operating_system_introduction.html">
+                        
+                            <a href="/jekyll/2023-09-12-operating_system_introduction.html" onclick="pageScrollToTop(this)">
+                                OS | Operating System Introduction
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2023-09-07-test_case_generation_based_on_constraint_logic_graph.html">
+                        
+                            <a href="/jekyll/2023-09-07-test_case_generation_based_on_constraint_logic_graph.html" onclick="pageScrollToTop(this)">
+                                Paper | Test Case Generation Based on Constraint Logic Graph
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2023-09-07-Introduction_OCL.html">
+                        
+                            <a href="/jekyll/2023-09-07-Introduction_OCL.html" onclick="pageScrollToTop(this)">
+                                Note | Object Constraint Language Concepts (Unfinished)
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2023-08-06-gdb_introduction.html">
+                        
+                            <a href="/jekyll/2023-08-06-gdb_introduction.html" onclick="pageScrollToTop(this)">
+                                Note | GNU Debugger Quick Notes
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2023-08-05-linux_kernel_complie.html">
+                        
+                            <a href="/jekyll/2023-08-05-linux_kernel_complie.html" onclick="pageScrollToTop(this)">
+                                OS | Linux Kernel Compilation
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2023-07-28-UML_structure_diagrams.html">
+                        
+                            <a href="/jekyll/2023-07-28-UML_structure_diagrams.html" onclick="pageScrollToTop(this)">
+                                Note | UML Structure Diagrams Introduction
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2023-07-28-UML_behavior_diagrams.html">
+                        
+                            <a href="/jekyll/2023-07-28-UML_behavior_diagrams.html" onclick="pageScrollToTop(this)">
+                                Note | UML Behavior Diagrams Introduction (Unfinished)
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2023-07-26-unified_modeling_language.html">
+                        
+                            <a href="/jekyll/2023-07-26-unified_modeling_language.html" onclick="pageScrollToTop(this)">
+                                Note | Unified Modeling Language Concepts
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2023-07-22-property_based_testing_entropy_guided_backbox_REST_API-_fuzzer.html">
+                        
+                            <a href="/jekyll/2023-07-22-property_based_testing_entropy_guided_backbox_REST_API-_fuzzer.html" onclick="pageScrollToTop(this)">
+                                Paper | BenFuzz: A Property Based Testing and Entropy Guided Blackbox REST API Fuzzer
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2023-07-19-MVVM_modeling_methodology_user_interface.html">
+                        
+                            <a href="/jekyll/2023-07-19-MVVM_modeling_methodology_user_interface.html" onclick="pageScrollToTop(this)">
+                                Paper | A MVVM Modeling Methodology for Information Systems User Interface Design
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2023-07-18-software_arch_pattern.html">
+                        
+                            <a href="/jekyll/2023-07-18-software_arch_pattern.html" onclick="pageScrollToTop(this)">
+                                Note | Architectural Patterns Compare MVP, MVC, MVVM
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2023-07-18-automated_gen_test_case_using_UML.html">
+                        
+                            <a href="/jekyll/2023-07-18-automated_gen_test_case_using_UML.html" onclick="pageScrollToTop(this)">
+                                Paper | Automated-generating test case using UML statechart diagrams (Unfinished)
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2023-06-23-Intergrated_environment_sdd.html">
+                        
+                            <a href="/jekyll/2023-06-23-Intergrated_environment_sdd.html" onclick="pageScrollToTop(this)">
+                                Paper | An Integrated Environment for Specification Driven Development (Unfinished)
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2023-05-28-characteristics_of_bdd.html">
+                        
+                            <a href="/jekyll/2023-05-28-characteristics_of_bdd.html" onclick="pageScrollToTop(this)">
+                                Paper | A Study of the Characteristics of Behaviour Driven Development
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2023-05-20-analysis_mutation_testing.html">
+                        
+                            <a href="/jekyll/2023-05-20-analysis_mutation_testing.html" onclick="pageScrollToTop(this)">
+                                Paper | An Analysis and Survey of the Development of Mutation Testing
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2023-04-21-tdd_concepts.html">
+                        
+                            <a href="/jekyll/2023-04-21-tdd_concepts.html" onclick="pageScrollToTop(this)">
+                                Paper | Test-driven development concepts, taxonomy, and future direction
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2023-04-18-applying_isoiec25010.html">
+                        
+                            <a href="/jekyll/2023-04-18-applying_isoiec25010.html" onclick="pageScrollToTop(this)">
+                                Paper | Applying the ISO/IEC 25010 Quality Models to Software Product
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2023-04-13-software_standard.html">
+                        
+                            <a href="/jekyll/2023-04-13-software_standard.html" onclick="pageScrollToTop(this)">
+                                Note | Standard - ISO/IEC
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2023-02-04-algorithm_kmp.html">
+                        
+                            <a href="/jekyll/2023-02-04-algorithm_kmp.html" onclick="pageScrollToTop(this)">
+                                Leetcode | Algorithm - KMP
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2023-01-12-gomoku_ai.html">
+                        
+                            <a href="/jekyll/2023-01-12-gomoku_ai.html" onclick="pageScrollToTop(this)">
+                                Note | Gomoku AI - Game Tree
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2022-11-24-git_commit.html">
+                        
+                            <a href="/jekyll/2022-11-24-git_commit.html" onclick="pageScrollToTop(this)">
+                                Note | Commit Message Format
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2022-11-08-ai_csp.html">
+                        
+                            <a href="/jekyll/2022-11-08-ai_csp.html" onclick="pageScrollToTop(this)">
+                                Note | Constraint Satisfaction Problem
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2022-11-07-network_urat.html">
+                        
+                            <a href="/jekyll/2022-11-07-network_urat.html" onclick="pageScrollToTop(this)">
+                                Note | Basic UART Concept
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/2022-11-05-docker_jekyll.html">
+                        
+                            <a href="/jekyll/2022-11-05-docker_jekyll.html" onclick="pageScrollToTop(this)">
+                                Note | Docker Build Github Pages
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/1970-01-01-virtual_machine_tool.html">
+                        
+                            <a href="/jekyll/1970-01-01-virtual_machine_tool.html" onclick="pageScrollToTop(this)">
+                                Tool | Virtual Machine
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/1970-01-01-linux_config.html">
+                        
+                            <a href="/jekyll/1970-01-01-linux_config.html" onclick="pageScrollToTop(this)">
+                                Tool | Linux Config
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/1970-01-01-leetcode_guide.html">
+                        
+                            <a href="/jekyll/1970-01-01-leetcode_guide.html" onclick="pageScrollToTop(this)">
+                                Leetcode | Master Guide
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+                        
+                        <li class="chapter" data-level="1.1" data-path="/jekyll/1970-01-01-editor_envirmnment.html">
+                        
+                            <a href="/jekyll/1970-01-01-editor_envirmnment.html" onclick="pageScrollToTop(this)">
+                                Tool | Edirot Guide
+                            </a>
+                            
+                                
+                            
+                        </li>
+                    
+
+                    
+                        <li class="divider"></li>
+                    
+                
+            
+        </ul>
+    </nav>
+</div>
+<div class="book-body">
+                <div class="book-header" role="navigation">
+                    <!-- Title -->
+                    <h1>
+                        <i class="fa fa-circle-o-notch fa-spin"></i>
+                        
+                            <a href="." >IoT | ChirpStack Gateway Bridge Introduction</a>
+                        
+                    </h1>
+                </div>
+
+                <div class="body-inner"><div class="page-wrapper" tabindex="-1" role="main">
+    
+
+    <div class="page-inner">
+        <div class="normal">
+            
+            
+            <section class="normal">December 09, 2026 </section>
+            
+        </div>
+        <div id="book-search-results">
+            <div class="search-noresults">
+                <section class="normal markdown-section">
+                    
+                        <h1 id="/jekyll/ChirpStack_Gateway_Bridge_introduction">IoT | ChirpStack Gateway Bridge Introduction</h1>
+                    
+
+                    <blockquote class="block-tip">
+  <p><strong>ChirpStack Gateway Bridge</strong> 是開源 LoRaWAN Network Server 生態系（<a href="https://www.chirpstack.io/">ChirpStack</a>）中的關鍵協議轉換層。它負責將各種 LoRaWAN Gateway 的封包轉發協議（如 Semtech UDP Packet Forwarder、Basics Station、ChirpStack Concentratord）轉換為統一的標準資料格式（Protobuf 或 JSON），並透過 <strong>MQTT</strong> 與 ChirpStack 後端溝通。</p>
+</blockquote>
+
+<blockquote class="block-warning">
+  <p>在進入這篇文章之前，如果你還不熟悉 MQTT 的 Publish/Subscribe 與 Topic 機制，建議可以先參考上一篇：<a href="/jekyll/2026-07-08-MQTT_introduction.html">MQTT Introduction</a></p>
+</blockquote>
+
+<blockquote>
+  <p>Reference: <a href="https://www.chirpstack.io/docs/index.html">ChirpStack Docs</a>, <a href="https://www.chirpstack.io/docs/chirpstack-gateway-bridge/">ChirpStack Gateway Bridge</a></p>
+</blockquote>
+
+<hr />
+
+<h3 id="1-why-do-we-need-a-gateway-bridge">1. Why Do We Need a Gateway Bridge?</h3>
+
+<blockquote class="block-tip">
+  <p><strong>核心痛點</strong>：LoRaWAN Gateway 硬體與韌體百百種，各自說著不同的 Packet Forwarder 協議（且傳統 UDP 協議既無加密也不易水平擴展）；而 ChirpStack Network Server 只想專注處理 LoRaWAN MAC 層、去重（De-duplication）與加解密，不應該與各家 Gateway 的底層連線細節耦合。</p>
+</blockquote>
+
+<p>在一個典型的 LoRaWAN 網路中，資料從終端感測器（End-Device）送到應用後端，必須經過三個主要層級：</p>
+
+<ol>
+  <li><strong>LoRaWAN Gateway</strong>：接收空中（Over-the-Air）的 LoRa RF 封包，並透過 IP 網路轉發出去。Gateway 本身<strong>不解密</strong>也不理解 LoRaWAN 應用資料，它只是一個「RF 轉 IP 的轉發器（Packet Forwarder）」。</li>
+  <li><strong>ChirpStack Gateway Bridge</strong>：站在 Gateway 與 ChirpStack 之間的<strong>協議翻譯官（Protocol Abstraction Layer）</strong>。南向（Southbound）對接 Gateway 協議，北向（Northbound）對接 MQTT Broker。</li>
+  <li><strong>ChirpStack（Network Server &amp; Application Core）</strong>：整個 LoRaWAN 網路的大腦（ChirpStack v4 已將早期的 Network Server 與 Application Server 整合為單一核心服務），負責設備入網驗證（OTAA/ABP）、多閘道器重複封包去重（De-duplication）、MAC 指令排程、Payload 加解密，並將最終資料透過 Integration（MQTT / HTTP / gRPC / Cloud）送給業務系統。</li>
+</ol>
+
+<p>整體端到端架構與常見的幾種閘道器連線路徑，可直接對照 <a href="https://www.chirpstack.io/docs/architecture.html">ChirpStack Architecture</a> 官方架構圖（含 Semtech UDP、Basics Station 與 MQTT Forwarder 三種接入方式）：</p>
+
+<p><img src="/image/2026/12-09-ChirpStack_Gateway_Bridge_introduction/1.svg" alt="ChirpStack Overall Architecture" /></p>
+
+<blockquote class="block-warning">
+  <p>從官方架構圖可以看出，無論閘道器走哪種南向協議，<strong>最終都會匯流進 MQTT Broker 再交給 ChirpStack 核心處理</strong>；差別只在於「協議轉換這件事，是由雲端的 Gateway Bridge 做，還是由閘道器本機的 Bridge / MQTT Forwarder 做」</p>
+</blockquote>
+
+<hr />
+
+<h3 id="2-deployment-topologies-edge-vs-cloud">2. Deployment Topologies: Edge vs. Cloud</h3>
+
+<blockquote class="block-tip">
+  <p>ChirpStack Gateway Bridge 的設計非常彈性，它可以安裝在 <strong>Gateway 本機（Edge）</strong>，也可以集中部署在 <strong>雲端伺服器（Cloud）</strong>。這兩種架構對網路安全性與維運方式有截然不同的影響。</p>
+</blockquote>
+
+<p>根據 <a href="https://www.chirpstack.io/docs/chirpstack-gateway-bridge/">ChirpStack Gateway Bridge</a> 官方文件，實務上有兩種常見的部署拓撲：</p>
+
+<pre><code class="language-mermaid">%%{init: {'themeVariables': { 'fontSize': '15px' }}}%%
+flowchart TB
+    classDef box fill:#eef2ff,stroke:#818cf8,stroke-width:1.5px,color:#111827,padding:10px
+
+    subgraph Edge ["On-Gateway (Edge)"]
+        direction LR
+        PF_A["&lt;div style='width:150px;text-align:center'&gt;Packet Forwarder&lt;br/&gt;(on Gateway)&lt;/div&gt;"] --&gt;|"Loopback 127.0.0.1:1700"| GB_A["&lt;div style='width:150px;text-align:center'&gt;Gateway Bridge&lt;br/&gt;(on Gateway)&lt;/div&gt;"]
+        GB_A --&gt;|"WAN: MQTT TLS 8883"| MQTT_A["&lt;div style='width:150px;text-align:center'&gt;MQTT Broker&lt;/div&gt;"]
+        MQTT_A &lt;--&gt; CS_A["&lt;div style='width:150px;text-align:center'&gt;ChirpStack&lt;/div&gt;"]
+    end
+
+    subgraph Cloud ["Centralized (Cloud)"]
+        direction LR
+        PF_B["&lt;div style='width:150px;text-align:center'&gt;Packet Forwarder&lt;br/&gt;(on Gateway)&lt;/div&gt;"] --&gt;|"WAN: UDP 1700 / WSS"| GB_B["&lt;div style='width:150px;text-align:center'&gt;Gateway Bridge&lt;br/&gt;(in Cloud)&lt;/div&gt;"]
+        GB_B --&gt;|"LAN / Local: MQTT 1883"| MQTT_B["&lt;div style='width:150px;text-align:center'&gt;MQTT Broker&lt;/div&gt;"]
+        MQTT_B &lt;--&gt; CS_B["&lt;div style='width:150px;text-align:center'&gt;ChirpStack&lt;/div&gt;"]
+    end
+
+    Edge ~~~ Cloud
+    style Edge fill:none,stroke:none
+    style Cloud fill:none,stroke:none
+    class PF_A,GB_A,MQTT_A,CS_A,PF_B,GB_B,MQTT_B,CS_B box
+</code></pre>
+
+<h4 id="21-on-gateway-deployment部署於閘道器本機">2.1 On-Gateway Deployment（部署於閘道器本機）</h4>
+
+<p>將 Gateway Bridge 直接安裝在 Gateway 的 Linux 作業系統上（例如使用 <a href="https://www.chirpstack.io/docs/chirpstack-gateway-os/">ChirpStack Gateway OS</a> 或 <code class="language-plaintext highlighter-rouge">.deb</code> / <code class="language-plaintext highlighter-rouge">.ipk</code> 套件）：</p>
+
+<ul>
+  <li><strong>本機通訊</strong>：Packet Forwarder 與 Gateway Bridge 之間透過 <code class="language-plaintext highlighter-rouge">127.0.0.1</code>（或本機 IPC）溝通，不經過外部網路。</li>
+  <li><strong>跨網域傳輸（WAN）</strong>：Gateway Bridge 直接與雲端的 MQTT Broker 建立 <strong>MQTT over TLS（Port 8883）</strong> 長連線，並可搭配帳號密碼或 Client Certificate 做雙向認證。</li>
+  <li><strong>優點</strong>：徹底解決傳統 Semtech UDP 明文傳輸與無認證的風險；斷線重連與 Gateway 在線狀態（Retained Message / LWT）也由 MQTT 原生處理。</li>
+</ul>
+
+<h4 id="22-centralized--cloud-deployment集中部署於雲端">2.2 Centralized / Cloud Deployment（集中部署於雲端）</h4>
+
+<p>將 Gateway Bridge 部署在雲端主機或 Docker Compose 中（與 MQTT Broker、ChirpStack 放在同一套基礎設施內）：</p>
+
+<ul>
+  <li><strong>跨網域傳輸（WAN）</strong>：Gateway 必須直接透過公網或專線，把 Packet Forwarder 的封包送到雲端 Gateway Bridge 的監聽埠。</li>
+  <li><strong>適用場景</strong>：許多商用封閉型 Gateway 不允許使用者自行安裝第三方程式，只提供網頁介面讓你填寫 Packet Forwarder 的目標 Server IP。</li>
+  <li><strong>安全性注意</strong>：如果 Gateway 只支援傳統 <strong>Semtech UDP</strong>，直接讓 UDP 1700 暴露在公網上會有封包未加密與偽造風險，實務上建議改用 <strong>Semtech Basics Station（WebSocket + TLS）</strong>，或搭配 <strong>VPN（如 WireGuard / IPsec）</strong> 保護通道。</li>
+</ul>
+
+<hr />
+
+<h3 id="3-southbound-protocols-gateway--gateway-bridge">3. Southbound Protocols: Gateway → Gateway Bridge</h3>
+
+<blockquote class="block-tip">
+  <p>在 chirpstack-gateway-bridge.toml 設定檔中，南向協議由 [backend] 區塊的 type 決定。ChirpStack Gateway Bridge 目前支援三種 Backend：semtech_udp、basic_station 與 concentratord。</p>
+</blockquote>
+
+<h4 id="31-semtech-udp-packet-forwarder-type--semtech_udp">3.1 Semtech UDP Packet Forwarder (<code class="language-plaintext highlighter-rouge">type = "semtech_udp"</code>)</h4>
+
+<p>這是最經典、幾乎所有市售 LoRaWAN Gateway 都內建支援的事實標準協議（相容 v1 / v2 規格，亦支援如 Kerlink iBTS 等延伸格式），預設使用 <strong>UDP Port 1700</strong>。</p>
+
+<p>Gateway 端通常在 <code class="language-plaintext highlighter-rouge">global_conf.json</code> / <code class="language-plaintext highlighter-rouge">local_conf.json</code> 設定指向 Gateway Bridge：</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>"gateway_conf": {
+  "gateway_ID": "AA555A0000000000",
+  "server_address": "127.0.0.1",
+  "serv_port_up": 1700,
+  "serv_port_down": 1700
+}
+</code></pre></div></div>
+
+<p>Gateway Bridge 端則在 <code class="language-plaintext highlighter-rouge">chirpstack-gateway-bridge.toml</code> 綁定 UDP 監聽埠：</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>[backend]
+type = "semtech_udp"
+
+[backend.semtech_udp]
+udp_bind = "0.0.0.0:1700"
+</code></pre></div></div>
+
+<h5 id="semtech-udp-的-6-種核心封包類型">Semtech UDP 的 6 種核心封包類型</h5>
+
+<p>由於 UDP 本身無連線（Connectionless），且 Gateway 常位於防火牆或 NAT 後方，Semtech UDP 透過以下六種封包完成上行、保活與下行控制：</p>
+
+<table>
+  <thead>
+    <tr>
+      <th style="text-align: left">Packet Type</th>
+      <th style="text-align: left">Direction</th>
+      <th style="text-align: left">Purpose</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left"><strong><code class="language-plaintext highlighter-rouge">PUSH_DATA</code></strong></td>
+      <td style="text-align: left">Gateway → Bridge</td>
+      <td style="text-align: left">傳送上行收到的 LoRa RF 封包（含 RSSI、SNR、頻率等 metadata）與 Gateway 統計資訊（<code class="language-plaintext highlighter-rouge">stat</code>）</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><strong><code class="language-plaintext highlighter-rouge">PUSH_ACK</code></strong></td>
+      <td style="text-align: left">Bridge → Gateway</td>
+      <td style="text-align: left">確認已收到 <code class="language-plaintext highlighter-rouge">PUSH_DATA</code></td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><strong><code class="language-plaintext highlighter-rouge">PULL_DATA</code></strong></td>
+      <td style="text-align: left">Gateway → Bridge</td>
+      <td style="text-align: left">週期性心跳保活封包，同時用來維持 NAT 映射，讓伺服器知道可以往哪個 IP/Port 下發指令</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><strong><code class="language-plaintext highlighter-rouge">PULL_ACK</code></strong></td>
+      <td style="text-align: left">Bridge → Gateway</td>
+      <td style="text-align: left">確認收到 <code class="language-plaintext highlighter-rouge">PULL_DATA</code> 心跳</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><strong><code class="language-plaintext highlighter-rouge">PULL_RESP</code></strong></td>
+      <td style="text-align: left">Bridge → Gateway</td>
+      <td style="text-align: left">下發要讓 Gateway 透過無線電發射出去的 Downlink 封包與排程參數（頻率、發射功率、時間戳）</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><strong><code class="language-plaintext highlighter-rouge">TX_ACK</code></strong></td>
+      <td style="text-align: left">Gateway → Bridge</td>
+      <td style="text-align: left">Gateway 嘗試發射 Downlink 後回報結果（成功，或錯誤如 <code class="language-plaintext highlighter-rouge">TOO_LATE</code> / <code class="language-plaintext highlighter-rouge">TOO_EARLY</code> / <code class="language-plaintext highlighter-rouge">COLLISION</code>）</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>下面用 Sequence Diagram 完整呈現一筆 <strong>Uplink（上行）</strong> 與 <strong>Downlink（下行）</strong> 如何貫穿 <code class="language-plaintext highlighter-rouge">Gateway -&gt; Bridge -&gt; MQTT Broker -&gt; ChirpStack</code>：</p>
+
+<pre><code class="language-mermaid">%%{init: {
+  'theme': 'base',
+  'themeVariables': {
+    'fontSize': '15px',
+    'primaryColor': '#eef2ff',
+    'primaryTextColor': '#111827',
+    'primaryBorderColor': '#4f46e5',
+    'lineColor': '#3b82f6',
+    'secondaryColor': '#e0e7ff',
+    'tertiaryColor': '#f8fafc',
+    'noteBkgColor': '#eef2ff',
+    'noteTextColor': '#1e3a8a',
+    'noteBorderColor': '#818cf8',
+    'actorBkg': '#eef2ff',
+    'actorBorder': '#4f46e5',
+    'actorTextColor': '#111827',
+    'signalColor': '#3b82f6',
+    'signalTextColor': '#111827'
+  }
+}}%%
+sequenceDiagram
+    autonumber
+    participant Dev as End-Device
+    participant GW as LoRaWAN Gateway&lt;br/&gt;(Semtech UDP)
+    participant Bridge as Gateway Bridge
+    participant MQTT as MQTT Broker
+    participant CS as ChirpStack
+
+    Note over GW,Bridge: Keep-Alive Loop (NAT Traversal)
+    GW-&gt;&gt;Bridge: PULL_DATA (UDP 1700)
+    Bridge--&gt;&gt;GW: PULL_ACK
+
+    Note over Dev,CS: Uplink Flow
+    Dev-&gt;&gt;GW: LoRa RF Uplink Frame
+    GW-&gt;&gt;Bridge: PUSH_DATA (PHYPayload + RX metadata)
+    Bridge--&gt;&gt;GW: PUSH_ACK
+    Bridge-&gt;&gt;MQTT: PUBLISH gateway/&lt;id&gt;/event/up
+    MQTT-&gt;&gt;CS: Deliver Uplink Event
+
+    Note over Dev,CS: Downlink Flow (e.g., Class A RX1/RX2)
+    CS-&gt;&gt;MQTT: PUBLISH gateway/&lt;id&gt;/command/down
+    MQTT-&gt;&gt;Bridge: Deliver Downlink Command
+    Bridge-&gt;&gt;GW: PULL_RESP (TX parameters + payload)
+    GW-&gt;&gt;Dev: LoRa RF Downlink Frame
+    GW--&gt;&gt;Bridge: TX_ACK (TX result / error code)
+    Bridge-&gt;&gt;MQTT: PUBLISH gateway/&lt;id&gt;/event/ack
+    MQTT-&gt;&gt;CS: Deliver TX Ack Event
+</code></pre>
+
+<blockquote class="block-warning">
+  <p>這個時序圖有個關鍵設計：<strong>Class A 設備的下行視窗（RX1 / RX2）對時間精準度要求極高</strong>（通常是 Uplink 結束後 1 秒或 2 秒）。因此 Bridge 在轉發 event/up 時會把 Gateway 的內部時序資訊（context）一起帶給 ChirpStack；ChirpStack 排程 Downlink 時再把該 context 原封不動透過 command/down 送回給 Gateway，才能精準命中設備醒來的瞬間。</p>
+</blockquote>
+
+<h4 id="32-semtech-basics-station-type--basic_station">3.2 Semtech Basics Station (<code class="language-plaintext highlighter-rouge">type = "basic_station"</code>)</h4>
+
+<p><strong>Basics Station</strong> 是 Semtech 推出的新一代 Packet Forwarder 協議，旨在取代老舊的 UDP 協議：</p>
+
+<ul>
+  <li><strong>傳輸協議</strong>：改用基於 TCP 的 <strong>WebSockets（<code class="language-plaintext highlighter-rouge">ws://</code> / <code class="language-plaintext highlighter-rouge">wss://</code>）</strong> 承載 JSON 格式訊息。</li>
+  <li><strong>LNS 與 CUPS</strong>：支援 LNS（LoRaWAN Network Server）WebSocket 資料通道與 CUPS（Configuration and Update Server）管理通道。</li>
+  <li><strong>安全認證</strong>：原生支援 TLS Server 驗證與 <strong>TLS Client 雙向認證</strong>（Gateway Bridge 可直接從 Client Certificate 的 Common Name (CN) 驗證 HEX 格式的 Gateway ID）。</li>
+  <li><strong>適用場景</strong>：當 Gateway Bridge 部署在雲端、Gateway 散落在公網環境時，Basics Station 是比裸跑 Semtech UDP 更安全穩固的選擇。</li>
+</ul>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>[backend]
+type = "basic_station"
+
+[backend.basic_station]
+bind = "0.0.0.0:3001"
+</code></pre></div></div>
+
+<h4 id="33-chirpstack-concentratord-type--concentratord">3.3 ChirpStack Concentratord (<code class="language-plaintext highlighter-rouge">type = "concentratord"</code>)</h4>
+
+<p><strong>ChirpStack Concentratord</strong> 是 ChirpStack 官方用 Rust 開發的硬體抽象守護進程（Daemon），直接運行在 Gateway 上並控制 LoRa Concentrator 晶片（如 SX1301、SX1302/SX1303 或 2.4GHz 晶片）：</p>
+
+<ul>
+  <li><strong>通訊機制</strong>：透過本機 <strong>ZeroMQ（<code class="language-plaintext highlighter-rouge">ipc://</code>）</strong> 暴露統一 API，讓同台 Gateway 上的多個應用或服務能共享無線電硬體資源，而不必各自直接操作底層 SPI/USB 驅動。</li>
+  <li><strong>多服務共享</strong>：如下方官方架構圖所示，Concentratord 對下封裝 Semtech HAL，對上透過 ZeroMQ 可同時對接 <code class="language-plaintext highlighter-rouge">ChirpStack MQTT Forwarder</code>、<code class="language-plaintext highlighter-rouge">ChirpStack UDP Forwarder</code>（或 Gateway Bridge）以及第三方監控應用。</li>
+  <li><strong>適用場景</strong>：搭配使用 <a href="https://www.chirpstack.io/docs/chirpstack-gateway-os/">ChirpStack Gateway OS</a> 的嵌入式閘道器本機部署。</li>
+</ul>
+
+<p><img src="/image/2026/12-09-ChirpStack_Gateway_Bridge_introduction/6.svg" alt="ChirpStack Concentratord Architecture" /></p>
+
+<h4 id="34-southbound-backends-comparison">3.4 Southbound Backends Comparison</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th style="text-align: left">Backend</th>
+      <th style="text-align: left">Transport Protocol</th>
+      <th style="text-align: left">Encryption / Auth</th>
+      <th style="text-align: left">Typical Location</th>
+      <th style="text-align: left">Pros &amp; Cons</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left"><strong><code class="language-plaintext highlighter-rouge">semtech_udp</code></strong></td>
+      <td style="text-align: left">UDP (Port 1700)</td>
+      <td style="text-align: left">無內建加密與認證</td>
+      <td style="text-align: left">本機或內網 / VPN</td>
+      <td style="text-align: left">相容性最高，但跨公網裸奔有安全風險且受限於 NAT</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><strong><code class="language-plaintext highlighter-rouge">basic_station</code></strong></td>
+      <td style="text-align: left">WebSocket / WSS (TCP)</td>
+      <td style="text-align: left">原生支援 TLS 與雙向憑證認證</td>
+      <td style="text-align: left">跨公網連至雲端 Bridge</td>
+      <td style="text-align: left">現代化、防火牆友善、安全性高；需 Gateway 韌體支援</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><strong><code class="language-plaintext highlighter-rouge">concentratord</code></strong></td>
+      <td style="text-align: left">ZeroMQ (<code class="language-plaintext highlighter-rouge">ipc://</code>)</td>
+      <td style="text-align: left">本機 IPC 隔離</td>
+      <td style="text-align: left">Gateway 本機</td>
+      <td style="text-align: left">效能佳、硬體抽象徹底、可多服務共享無線電模組</td>
+    </tr>
+  </tbody>
+</table>
+
+<hr />
+
+<h3 id="4-northbound-protocols-gateway-bridge--mqtt-broker--chirpstack">4. Northbound Protocols: Gateway Bridge → MQTT Broker → ChirpStack</h3>
+
+<blockquote class="block-tip">
+  <p>當 Gateway Bridge 收到南向封包並完成翻譯後，北向介面預設透過 <strong>MQTT Broker</strong>（如 Mosquitto、EMQX）與 ChirpStack 交換訊息。這個設計讓 <strong>N 台 Gateway 與多實例 ChirpStack 之間完全解耦</strong>。</p>
+</blockquote>
+
+<h4 id="41-mqtt-topic-設計與-multi-region-routing">4.1 MQTT Topic 設計與 Multi-Region Routing</h4>
+
+<p>在 <code class="language-plaintext highlighter-rouge">chirpstack-gateway-bridge.toml</code> 的 <code class="language-plaintext highlighter-rouge">[integration.mqtt]</code> 區塊中，透過 Go Template 定義三類核心 Topic：</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>[integration.mqtt]
+event_topic_template   = "gateway/{{ .GatewayID }}/event/{{ .EventType }}"
+state_topic_template   = "gateway/{{ .GatewayID }}/state/{{ .StateType }}"
+command_topic_template = "gateway/{{ .GatewayID }}/command/#"
+state_retained         = true
+</code></pre></div></div>
+
+<p>在 <strong>ChirpStack v4</strong> 中，為了讓單一 MQTT Broker 能同時服務多個不同頻段（Region）的 Gateway，通常會在 Topic 最前方加上 <strong>Region Prefix</strong>（例如 <code class="language-plaintext highlighter-rouge">eu868/</code>、<code class="language-plaintext highlighter-rouge">us915_0/</code>、<code class="language-plaintext highlighter-rouge">as923/</code>），並與 <code class="language-plaintext highlighter-rouge">chirpstack.toml</code> 內的 <code class="language-plaintext highlighter-rouge">[regions.gateway.backend.mqtt]</code> <code class="language-plaintext highlighter-rouge">topic_prefix</code> 對應：</p>
+
+<p><img src="/image/2026/12-09-ChirpStack_Gateway_Bridge_introduction/2.svg" alt="ChirpStack Multi-Region Single Broker" /></p>
+
+<p>如果不想在 Topic 上加上 Region Prefix，另一種官方架構則是<strong>為每個 Region 各自部署獨立的 MQTT Broker</strong>（由 Network 層隔離，而非 Topic 命名空間隔離）：</p>
+
+<p><img src="/image/2026/12-09-ChirpStack_Gateway_Bridge_introduction/3.svg" alt="ChirpStack Multi-Region Separate Brokers" /></p>
+
+<blockquote class="block-tip">
+  <p>上圖中的 us915_0 代表使用 US915 頻段的前 8 個頻道（Sub-band 0），這個前綴可由管理者自訂，只要 Gateway Bridge / MQTT Forwarder 與 chirpstack.toml 設定一致即可。</p>
+</blockquote>
+
+<table>
+  <thead>
+    <tr>
+      <th style="text-align: left">Direction</th>
+      <th style="text-align: left">Topic Pattern</th>
+      <th style="text-align: left">Message Types</th>
+      <th style="text-align: left">Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left"><strong>Gateway → ChirpStack</strong></td>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">[&lt;region&gt;/]gateway/&lt;gateway_id&gt;/event/&lt;event&gt;</code></td>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">up</code>、<code class="language-plaintext highlighter-rouge">stats</code>、<code class="language-plaintext highlighter-rouge">ack</code>、<code class="language-plaintext highlighter-rouge">exec</code></td>
+      <td style="text-align: left">上行 RF 封包、閘道器統計資訊、下行發射回執（TX ACK）、指令執行結果</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><strong>Gateway → ChirpStack</strong></td>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">[&lt;region&gt;/]gateway/&lt;gateway_id&gt;/state/&lt;state&gt;</code></td>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">conn</code></td>
+      <td style="text-align: left">閘道器連線狀態，搭配 <code class="language-plaintext highlighter-rouge">state_retained = true</code> 讓新連線的訂閱者立刻掌握 Gateway 上下線狀態</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><strong>ChirpStack → Gateway</strong></td>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">[&lt;region&gt;/]gateway/&lt;gateway_id&gt;/command/&lt;cmd&gt;</code></td>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">down</code></td>
+      <td style="text-align: left">ChirpStack 下發給特定 Gateway 排程發射的 Downlink 指令</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>實務上在除錯時，可以直接用 <code class="language-plaintext highlighter-rouge">mosquitto_sub</code> 訂閱單一 Gateway 的所有事件與指令流：</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>mosquitto_sub <span class="nt">-t</span> <span class="s2">"+/gateway/0016c001f153a14c/#"</span> <span class="nt">-v</span>
+</code></pre></div></div>
+
+<h4 id="42-serialization-formats-protobuf-vs-json">4.2 Serialization Formats: Protobuf vs. JSON</h4>
+
+<p>Gateway Bridge 在 MQTT Payload 上支援兩種序列化格式（由 <code class="language-plaintext highlighter-rouge">marshaler</code> 參數控制）：</p>
+
+<ol>
+  <li><strong>Protobuf（Protocol Buffers，預設 / 生產環境推薦）</strong>：依據 ChirpStack <code class="language-plaintext highlighter-rouge">gw.proto</code> 定義進行二進位編碼，封包體積小、解析速度快、具備強型別 Schema，非常適合頻寬敏感的行動網路（4G/LTE Backhaul）Gateway。</li>
+  <li><strong>JSON（除錯推薦）</strong>：依據 Protobuf-to-JSON 規範映射成可讀文字，方便開發者用 <code class="language-plaintext highlighter-rouge">mosquitto_sub</code> 直接觀察封包欄位內容。</li>
+</ol>
+
+<p>以下是一筆 <strong><code class="language-plaintext highlighter-rouge">event/up</code></strong>（Uplink 事件）的 JSON Payload 範例（源自官方文件）：</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>{
+  "phyPayload": "gKb+agGABQABOIc6cwQ=",
+  "txInfo": {
+    "frequency": 867300000,
+    "modulation": {
+      "lora": {
+        "bandwidth": 125000,
+        "spreadingFactor": 7,
+        "codeRate": "CR_4_5"
+      }
+    }
+  },
+  "rxInfo": {
+    "gatewayId": "0016c001f153a14c",
+    "uplinkId": 7895,
+    "time": "2022-08-03T14:37:43.383634108Z",
+    "rssi": -52,
+    "snr": 13.75,
+    "context": "xwx0GQ=="
+  }
+}
+</code></pre></div></div>
+
+<p>幾個值得注意的欄位：</p>
+<ul>
+  <li><strong><code class="language-plaintext highlighter-rouge">phyPayload</code></strong>：Base64 編碼的原始 LoRaWAN 實體層封包（此時仍是<strong>加密狀態</strong>，Gateway Bridge 不會也不能解密它）。</li>
+  <li><strong><code class="language-plaintext highlighter-rouge">txInfo</code></strong>：該封包被接收時的射頻調變參數（頻率 867.3 MHz、頻寬 125 kHz、SF7、CR 4/5）。</li>
+  <li><strong><code class="language-plaintext highlighter-rouge">rxInfo</code></strong>：Gateway 接收品質指標（RSSI、SNR）與用於對齊下行時間視窗的 <code class="language-plaintext highlighter-rouge">context</code>。</li>
+</ul>
+
+<h4 id="43-不要混淆gateway-vs-application-mqtt-topics">4.3 不要混淆：<code class="language-plaintext highlighter-rouge">gateway/...</code> vs. <code class="language-plaintext highlighter-rouge">application/...</code> MQTT Topics</h4>
+
+<p>初學 ChirpStack 時最常混淆的是 MQTT Broker 上同時存在兩種 Topic 命名空間：</p>
+
+<pre><code class="language-mermaid">%%{init: {'themeVariables': { 'fontSize': '15px' }}}%%
+graph LR
+    Bridge["Gateway Bridge"] --&gt;|"1. Encrypted PHYPayload&lt;br/&gt;[region/]gateway/&amp;lt;gw_id&amp;gt;/event/up"| Broker((MQTT Broker))
+    Broker --&gt;|"2. Raw LoRaWAN Frames"| CS["ChirpStack&lt;br/&gt;(Deduplicate + MIC + Decrypt)"]
+    CS --&gt;|"3. Decoded App Data&lt;br/&gt;application/&amp;lt;app_id&amp;gt;/device/&amp;lt;dev_eui&amp;gt;/event/up"| Broker
+    Broker --&gt;|"4. Business Payload"| App["Your Application"]
+</code></pre>
+
+<ul>
+  <li><strong><code class="language-plaintext highlighter-rouge">gateway/...</code>（Gateway Bridge ↔ ChirpStack）</strong>：傳輸的是<strong>未解密的原始 LoRaWAN 封包</strong>。如果同一筆設備訊號同時被 3 台 Gateway 收到，這個 Topic 上會出現 3 則不同的 Gateway 上行訊息。</li>
+  <li><strong><code class="language-plaintext highlighter-rouge">application/...</code>（ChirpStack → 業務應用）</strong>：ChirpStack 收到多台 Gateway 的資料後，會先進行 <strong>De-duplication（去重）</strong>、<strong>MIC 校驗</strong>、用 <code class="language-plaintext highlighter-rouge">AppSKey</code> <strong>解密</strong>並執行 Device Codec 解碼，最後才發布<strong>乾淨且已解碼的 JSON 資料</strong>到 <code class="language-plaintext highlighter-rouge">application/&lt;app_id&gt;/device/&lt;dev_eui&gt;/event/up</code>。</li>
+</ul>
+
+<hr />
+
+<h3 id="5-chirpstack-gateway-bridge-vs-chirpstack-mqtt-forwarder">5. ChirpStack Gateway Bridge vs. ChirpStack MQTT Forwarder</h3>
+
+<blockquote class="block-tip">
+  <p>在現代化的 ChirpStack v4 文件架構中，你還會看到另一個名稱很像的元件：<strong>ChirpStack MQTT Forwarder</strong>。兩者角色高度重疊，但設計定位與適用場景不同。</p>
+</blockquote>
+
+<table>
+  <thead>
+    <tr>
+      <th style="text-align: left">Feature</th>
+      <th style="text-align: left">ChirpStack Gateway Bridge</th>
+      <th style="text-align: left">ChirpStack MQTT Forwarder</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left"><strong>Implementation</strong></td>
+      <td style="text-align: left">Go 語言實作，功能完整</td>
+      <td style="text-align: left">Rust 語言實作，極度輕量化</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><strong>Deployment Location</strong></td>
+      <td style="text-align: left"><strong>Gateway 本機</strong> 或 <strong>雲端伺服器</strong></td>
+      <td style="text-align: left">專為 <strong>Gateway 本機</strong> 資源受限環境設計</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><strong>Supported Backends</strong></td>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">semtech_udp</code>、<code class="language-plaintext highlighter-rouge">basic_station</code>、<code class="language-plaintext highlighter-rouge">concentratord</code></td>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">concentratord</code>、<code class="language-plaintext highlighter-rouge">semtech_udp</code>（不支援 Basics Station）</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><strong>Cloud Integrations</strong></td>
+      <td style="text-align: left">Generic MQTT、Azure IoT Hub 等</td>
+      <td style="text-align: left">Generic MQTT（直接發送標準 ChirpStack MQTT 格式）</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><strong>When to Choose?</strong></td>
+      <td style="text-align: left">1. 雲端集中式接收多台 Gateway（尤其 Basics Station / 舊型 UDP Gateway）<br />2. 需要對接特殊雲端 Bridge</td>
+      <td style="text-align: left">1. 自行維護或使用 ChirpStack Gateway OS 的邊緣閘道器<br />2. 希望直接在 Gateway 上以最低資源占用直連 MQTT Broker</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>如果你選用 <code class="language-plaintext highlighter-rouge">LoRa Hardware -&gt; ChirpStack Concentratord -&gt; ChirpStack MQTT Forwarder -&gt; MQTT Broker -&gt; ChirpStack</code> 這條現代化路徑，由於 MQTT Forwarder 已經直接輸出 ChirpStack 標準 MQTT Topic 與 Protobuf/JSON 格式，<strong>雲端就不需要再額外部署一套 Gateway Bridge</strong>。</p>
+
+<p>官方文件中針對 <strong>ChirpStack MQTT Forwarder</strong> 提供了兩種閘道器端接法：</p>
+
+<div style="display: flex; flex-direction: row; align-items: center;">
+    <img src="/image/2026/12-09-ChirpStack_Gateway_Bridge_introduction/4.svg" alt="ChirpStack MQTT Forwarder with Concentratord" width="50%" height="50%" />
+    <img src="/image/2026/12-09-ChirpStack_Gateway_Bridge_introduction/5.svg" alt="ChirpStack MQTT Forwarder with Semtech UDP" width="50%" height="50%" />
+</div>
+
+<hr />
+
+<h3 id="6-conclusion">6. Conclusion</h3>
+
+<blockquote class="block-tip">
+  <p>理解 Gateway -&gt; Gateway Bridge -&gt; MQTT Broker -&gt; ChirpStack 的邊界與協議分工，是設計穩定、安全且可擴展的 LoRaWAN 基礎設施的第一步。</p>
+</blockquote>
+
+<p>我們可以用四個層次總結整個通訊架構：</p>
+
+<ol>
+  <li><strong>分層解耦</strong>：Gateway 只管 RF 轉發；Gateway Bridge 負責翻譯雜亂的南向協議；ChirpStack 專注於 LoRaWAN MAC 協定、去重與安全加解密；中間由 MQTT Broker 承擔非同步訊息匯流排。</li>
+  <li><strong>南向協議選擇</strong>：舊設備或內網環境用 <strong>Semtech UDP</strong>；跨公網連雲端 Bridge 優先選 <strong>Basics Station（WSS + TLS）</strong>；自建閘道器系統則可採用 <strong>Concentratord（ZeroMQ）</strong>。</li>
+  <li><strong>北向標準化</strong>：透過 <code class="language-plaintext highlighter-rouge">[&lt;region&gt;/]gateway/&lt;id&gt;/event|command|state/...</code> 搭配 <strong>Protobuf</strong>（生產）或 <strong>JSON</strong>（除錯），讓多頻段與多閘道器管理維持高度一致性。</li>
+  <li><strong>安全邊界</strong>：永遠避免讓未加密的 Semtech UDP 直接裸奔在公網；優先將 Gateway Bridge / MQTT Forwarder 部署於 Gateway 端走 <strong>MQTT over TLS</strong>，或以 Basics Station / VPN 保護回傳鏈路（Backhaul）。</li>
+</ol>
+
+<hr />
+
+<h3 id="reference">Reference</h3>
+
+<ul>
+  <li><a href="https://www.chirpstack.io/docs/index.html">ChirpStack Docs</a></li>
+  <li><a href="https://www.chirpstack.io/docs/architecture.html">ChirpStack Architecture</a></li>
+  <li><a href="https://www.chirpstack.io/docs/chirpstack-gateway-bridge/">ChirpStack Gateway Bridge</a></li>
+  <li><a href="https://www.chirpstack.io/docs/chirpstack-gateway-bridge/backends/">ChirpStack Gateway Bridge Backends</a></li>
+  <li><a href="https://www.chirpstack.io/docs/chirpstack-gateway-bridge/integrations/mqtt.html">ChirpStack Gateway Bridge MQTT Integration</a></li>
+  <li><a href="https://www.chirpstack.io/docs/chirpstack-mqtt-forwarder/">ChirpStack MQTT Forwarder</a></li>
+  <li><a href="https://www.chirpstack.io/docs/chirpstack-concentratord/">ChirpStack Concentratord</a></li>
+</ul>
+
+<blockquote class="block-warning">
+  <h5 id="last-edit">Last Edit</h5>
+  <p>12-09-2026 20:45</p>
+</blockquote>
+</section>
+            </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div></div>
+        <div class="normal">
+            <section class="normal">
+                
+                <i class="fa fa-eye"></i>
+                <span id="page-hit-tracker"></span>, 
+                <i class="fa fa-archive"></i>
+                
+                lorawan,
+                
+                chirpstack,
+                
+                mqtt,
+                
+                iot
+                
+                
+            </section>
+        </div>
+    </div>
+<script async src="https://www2.cs.ccu.edu.tw/~xbs112m/tracker.php"></script>
+</div>
+
+<!-- introduce mathjax support -->
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [ ['$', '$'], ['\\(', '\\)'] ]
+  },
+  svg: {
+    fontCache: 'global'
+  }
+};
+</script>
+<script
+  type="text/javascript" id="MathJax-script" async
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">
+</script>
+
+
+<!-- introduce per-page mermaid support -->
+
+    <script>
+    function render_mermaid() {
+        mermaid.initialize({
+            startOnLoad: false,
+            theme: "default",
+        });
+        window.mermaid.init(undefined, document.querySelectorAll('.language-mermaid'));
+    }
+
+    function initialize_mermaid() {
+        if (document.readyState === "loading") {
+            // Loading hasn't finished yet
+            document.addEventListener("DOMContentLoaded", render_mermaid);
+        } else {
+            // `DOMContentLoaded` has already fired
+            render_mermaid();
+        }
+    }
+
+    if (window.mermaid_script && window.mermaid) {
+        initialize_mermaid();
+    } else {
+        window.mermaid_script = document.createElement("script");
+        mermaid_script.onload = initialize_mermaid;
+        document.head.appendChild(mermaid_script);
+        mermaid_script.defer = true;
+        mermaid_script.id = 'mermaid-script';
+        mermaid_script.src = 'https://unpkg.com/mermaid@10.4.0/dist/mermaid.min.js';
+    }
+</script>
+
+
+
+<!-- introduce mathjax support -->
+<script>
+    function fixes_chrome_anchors() {
+        let chrome = /Chrome/.test(navigator.userAgent) && /Google Inc/.test(navigator.vendor);
+        if (window.location.hash && chrome) {
+            setTimeout(function () {
+                var hash = window.location.hash;
+                window.location.hash = "";
+                window.location.hash = hash;
+            }, 300);
+        }
+    }
+
+    if (document.readyState === "loading") {
+        // Loading hasn't finished yet
+        document.addEventListener("DOMContentLoaded", fixes_chrome_anchors);
+    } else {
+        // `DOMContentLoaded` has already fired
+        fixes_chrome_anchors();
+    }
+</script>
+
+<!-- customize line 38-50 swap next previous-->
+                    
+                        <a href="/" class="navigation navigation-prev navigation-unique" aria-label="Previous page: Home">
+                            <i class="fa fa-angle-left"></i>
+                        </a>
+                    
+
+                    
+                        <a href="/jekyll/2026-09-08-Redis_NX_PX_introduction.html" class="navigation navigation-next navigation-unique" aria-label="Next page: ">
+                            <i class="fa fa-angle-right"></i>
+                        </a>
+                    
+                </div>
+            </div>
+
+            <script>
+            var gitbook = gitbook || [];
+            gitbook.push(function() {
+                gitbook.page.hasChanged({
+    "page": {
+        "title": "Introduction",
+        "level": "1.1",
+        "depth": 1,
+        
+        "dir": "ltr"
+    },    "config": {
+        "plugins": ["fontsettings", "highlight", "livereload", "lunr", "search", "sharing", "theme-default", "livereload"],
+        "styles": {
+            "ebook": "styles/ebook.css",
+            "epub": "styles/epub.css",
+            "mobi": "styles/mobi.css",
+            "pdf": "styles/pdf.css",
+            "print": "styles/print.css",
+            "website": "styles/website.css"
+        },
+        "pluginsConfig": {
+            "expandable-chapter-small2": {
+                "articlesExpand": true,
+            },
+            "fontsettings": {
+                "family": "sans",
+                "size": 1,
+                "theme": "white"
+            },
+            "highlight": {},
+            "livereload": {},
+            "lunr": {
+                "ignoreSpecialCharacters": false,
+                "maxIndexSize": 1000000
+            },
+            "search": {},            "sharing": {
+                "facebook": false,
+
+                "google": false,
+
+                "github": true,
+              
+                "github_link": "https://github.com",
+              
+
+                "telegram": false,
+                "telegram_link": "https://t.me",
+
+                "instapaper": false,
+
+                "twitter": false,
+              
+
+                "vk": false,
+
+                "weibo": false,
+
+                // "all": ["facebook", "google", "twitter", "weibo", "instapaper", "github", "telegram"]
+            },
+"theme-default": {
+                "showLevel": false,
+                "styles": {
+                    "ebook": "styles/ebook.css",
+                    "epub": "styles/epub.css",
+                    "mobi": "styles/mobi.css",
+                    "pdf": "styles/pdf.css",
+                    "print": "styles/print.css",
+                    "website": "styles/website.css"
+                }
+            },
+        },
+        "theme": "default",
+        "author": "Tao He",
+        "pdf": {
+            "pageNumbers": true,
+            "fontSize": 12,
+            "fontFamily": "Arial",
+            "paperSize": "a4",
+            "chapterMark": "pagebreak",
+            "pageBreaksBefore": "/",
+            "margin": {
+                "right": 62,
+                "left": 62,
+                "top": 56,
+                "bottom": 56
+            }
+        },
+        "structure": {
+            "langs": "LANGS.md",
+            "readme": "Home.md",
+        },
+        "variables": {},
+        "title": "Home",
+        "language": "en",
+        "gitbook": "*"
+    },
+    "file": {
+        "path": "_posts/2026/2026-12-09-ChirpStack_Gateway_Bridge_introduction.md",
+        "mtime": "2026-12-09 00:00:00 +0000",
+        "type": "markdown"
+    },
+    "gitbook": {
+        "version": "3.2.3",
+        "time": "2026-12-09 15:01:23 +0000"
+    },
+    "basePath": "",
+    "book": {
+        "language": ""
+    }
+});
+            });
+            </script>
+        </div><script src="/assets/gitbook/gitbook.js"></script>
+<script src="/assets/gitbook/theme.js"></script>
+
+<script src="/assets/gitbook/gitbook-plugin-back-to-top-button/plugin.js"></script>
+<script src="/assets/gitbook/gitbook-plugin-copy-code-button/toggle.js"></script>
+<script src="/assets/gitbook/gitbook-plugin-expandable-chapters-small2/expandable-chapters-small.js"></script>
+<script src="/assets/gitbook/gitbook-plugin-fontsettings/fontsettings.js"></script>
+<script src="/assets/gitbook/gitbook-plugin-search-pro/jquery.mark.min.js"></script>
+<script src="/assets/gitbook/gitbook-plugin-search-pro/search.js"></script>
+<script src="/assets/gitbook/gitbook-plugin-sharing/buttons.js"></script>
+<script src="/assets/gitbook/gitbook-plugin-splitter/splitter.js"></script>
+
+<!--
+<script src="../gitbook/gitbook-plugin-lunr/lunr.min.js"></script>
+<script src="../gitbook/gitbook-plugin-lunr/search-lunr.js"></script>
+<script src="../gitbook/gitbook-plugin-search/search-engine.js"></script>
+<script src="../gitbook/gitbook-plugin-search/search.js"></script>
+-->
+
+</body>
+</html>
