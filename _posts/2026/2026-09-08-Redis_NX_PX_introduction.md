@@ -203,7 +203,7 @@ sequenceDiagram
 
 ---
 
-#### 3.2 正確解法：Lua 腳本保證「核對身份 + 刪除」的原子性
+#### 3.2 Proper Solution: Atomic Ownership Verification & Deletion via Lua Script
 
 要安全解鎖，必須先透過 `GET` 比對 Key 的 Value 是否與自己加鎖時寫入的 `UUID` 一致，一致才允許執行 `DEL`。
 
@@ -231,7 +231,7 @@ end
 > **實務原則**：在 Java 中實作鎖時，應利用 `AutoCloseable` 介面搭配 `try-with-resources` 語法，確保無論業務正常返回或拋出 RuntimeException，都能自動觸發 Lua 安全解鎖。
 {:.block-tip}
 
-#### 4.1 Bad Example (典型錯誤反面教材)
+#### 4.1 Bad Example (Classic Anti-Pattern)
 
 以下是日常程式碼審查中常見的 Anti-Pattern：
 
@@ -267,11 +267,11 @@ public class BadOrderService {
 
 ---
 
-#### 4.2 Good Example (生產級 `AutoCloseable` 分散式鎖實作)
+#### 4.2 Good Example (Production-Grade `AutoCloseable` Distributed Lock Implementation)
 
 以下是使用 `StringRedisTemplate` 封裝的完整、生產級 Java 分散式鎖元件：
 
-##### 1. 鎖物件介面與實作 (`RedisLock.java`)
+##### 1. Lock Interface & Implementation (`RedisLock.java`)
 
 ```java
 package com.example.lock;
@@ -367,7 +367,7 @@ public class RedisLock implements AutoCloseable {
 }
 ```
 
-##### 2. 鎖管理器工廠 (`DistributedLockFactory.java`)
+##### 2. Lock Manager Factory (`DistributedLockFactory.java`)
 
 ```java
 package com.example.lock;
@@ -398,7 +398,7 @@ public class DistributedLockFactory {
 }
 ```
 
-##### 3. 業務呼叫端（優雅簡潔的 `try-with-resources`）
+##### 3. Business Caller (Clean `try-with-resources` Usage)
 
 ```java
 @Service
@@ -437,7 +437,7 @@ public class OrderService {
 
 ---
 
-#### 4.3 實踐維度對照表
+#### 4.3 Practical Comparison Matrix
 
 | 評估維度 | Bad Example (`setIfAbsent` + `delete`) | Good Example (`SET NX PX` + Lua + `AutoCloseable`) |
 | :--- | :--- | :--- |
@@ -453,7 +453,7 @@ public class OrderService {
 > **工程思維**：`SET NX PX` + Lua 解決了 95% 的一般並發場景，但面對超長業務執行的「鎖續約」以及主從架構的「非同步複製延遲」，我們需要清楚理解其極限。
 {:.block-warning}
 
-#### 5.1 業務執行時間 > TTL：Watchdog（看門狗）鎖續期機制
+#### 5.1 Execution Time > TTL: Watchdog Lock Renewal Mechanism
 
 雖然我們設定了合理的 TTL，但若業務遭遇未預期的長 I/O 阻塞或 JVM 嚴重 GC，鎖依然會提前過期。
 
@@ -485,7 +485,7 @@ sequenceDiagram
 
 ---
 
-#### 5.2 Redis Master-Slave 異步複製導致的雙重加鎖問題
+#### 5.2 Dual-Locking Issue Caused by Redis Asynchronous Master-Slave Replication
 
 Redis 的主從複製（Replication）是 **非同步（Asynchronous）** 的。這在故障切換（Failover）時會引發邊界風險：
 
@@ -511,7 +511,7 @@ sequenceDiagram
 > 為了解決主從切換帶來的安全性漏洞，Redis 官方提出了 **Redlock 演算法**（向 N 個獨立 Master 以多數決 Quorum 加鎖）。隨後分散式系統權威 **Martin Kleppmann** 撰文指出，在非同步網路、時鐘漂移（Clock Drift）與 JVM GC 停頓下，Redlock 依然無法提供嚴格的正確性保證。
 {:.block-warning}
 
-#### 實務選型建議：
+#### Practical Selection Recommendations
 - **一般高並發業務（容許極罕見並發重複，追求高吞吐與極低延遲）**：
   **Redis `SET NX PX` + Lua 腳本**（或直接採用 Redisson `RLock`）是最佳平衡解。
 - **嚴格金融級業務（絕對不容許任何重複執行，如金流對帳、資金轉帳）**：
