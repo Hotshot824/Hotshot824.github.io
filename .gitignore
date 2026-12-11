@@ -17,6 +17,10 @@ Gemfile.lock
 
 # Skills 
 .github/skills/
+/AGENTS.md
+/.scratch/
+/GLOSSARY.md
+/GLOSSARY-MAP.md
 
 # Ignore IDE/editor specific files
 .vscode/
