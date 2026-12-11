@@ -1,0 +1,28 @@
+---
+layout: home
+title: Tags
+permalink: /tags/
+date: 1970-01-01
+---
+<section class="tags-page">
+  <noscript>Enable JavaScript to browse the posts by tag.</noscript>
+  <p data-post-count></p>
+  <ul data-posts></ul>
+  <script type="application/json" id="tags-data">
+    [
+      {%- for post in site.posts -%}
+        {%- assign year = post.date | date: '%Y' -%}
+        {%- capture record -%}
+          {
+            "title": {{ post.title | jsonify }},
+            "url": {{ post.url | relative_url | jsonify }},
+            "date": {{ post.date | date: '%Y-%m-%d' | jsonify }},
+            "undated": {% if year == '1970' %}true{% else %}false{% endif %},
+            "tags": {{ post.tags | jsonify }}
+          }
+        {%- endcapture -%}
+        {{ record | replace: '<', '\u003c' }}{% unless forloop.last %},{% endunless %}
+      {%- endfor -%}
+    ]
+  </script>
+</section>

@@ -1,0 +1,9 @@
+.tags-page {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+  .book:not(.with-summary) .book-body:has(.tags-page) {
+    left: 0 !important;
+  }
+}
