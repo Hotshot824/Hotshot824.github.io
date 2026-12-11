@@ -50,11 +50,19 @@ exclude:
   - _drafts
   - _pages
   - build.sh
+  - docs
+  - tests
+  - AGENTS.md
+  - GLOSSARY.md
+  - GLOSSARY-MAP.md
+  - README.md
 
 collections:
-  pages:
+  browse:
     output: true
-    permalink: /:collection/:path/
+
+extra_header_js:
+  - assets/gitbook/tags.js
 
 page_width: 800px
 

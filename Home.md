@@ -25,6 +25,8 @@ Benson’s Social Media:
 
 <div style="border-top: 1px solid #ccc;"></div>
 
+[Tags]({{ '/tags/' | relative_url }})
+
 <section>
   {% if site.posts[0] %}
 
