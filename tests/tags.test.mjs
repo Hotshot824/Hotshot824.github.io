@@ -11,3 +11,19 @@ test('all posts include untagged notes and sort by date, then title, with undate
   ];
   assert.deepEqual(buildTagIndex(posts).posts.map(post => post.title), ['Alpha', 'Beta', 'Early', 'Unknown']);
 });
+
+test('tags use the most frequent spelling and count distinct post URLs', () => {
+  const posts = [
+    { title: 'First', url: '/first', date: '2021-01-01', tags: [' OS ', 'os', '', '  ', 'Beta', 'API', 'Api'] },
+    { title: 'Second', url: '/second', date: '2023-01-01', tags: ['os', 'alpha', 'beta'] },
+    { title: 'Second', url: '/second', date: '2023-01-01', tags: ['os'] },
+  ];
+  const index = buildTagIndex(posts);
+  assert.deepEqual(index.tags.map(tag => [tag.name, tag.posts.map(post => post.url)]), [
+    ['Beta', ['/second', '/first']],
+    ['os', ['/second', '/first']],
+    ['alpha', ['/second']],
+    ['API', ['/first']],
+  ]);
+  assert.deepEqual(index.posts.find(post => post.url === '/first').tags, ['os', 'Beta', 'API']);
+});

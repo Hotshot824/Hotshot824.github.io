@@ -7,3 +7,43 @@
     left: 0 !important;
   }
 }
+
+.tags-page [data-tag-buttons] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4em;
+}
+
+.tags-page button {
+  max-width: 100%;
+  padding: .15em .5em;
+  border: 1px solid currentColor;
+  border-radius: .3em;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.tags-page button[aria-pressed="true"] {
+  background: #325371;
+  color: white;
+}
+
+.book.color-theme-1 .tags-page button[aria-pressed="true"] {
+  background: #654e30;
+}
+
+.book.color-theme-2 .tags-page button[aria-pressed="true"] {
+  background: #bfd7ef;
+  color: #192338;
+}
+
+.tags-page button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.tags-page [data-posts] button {
+  font-size: .85em;
+}
