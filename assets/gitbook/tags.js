@@ -31,12 +31,17 @@ function buildTagIndex(posts) {
       return group.name;
     });
   }
+  const byTagName = (a, b) => a.name.toLowerCase().localeCompare(b.name.toLowerCase());
   const tags = Array.from(groups.values(), group => ({
     name: group.name,
     posts: [...group.posts.values()],
-  })).sort((a, b) => b.posts.length - a.posts.length ||
-    a.name.toLowerCase().localeCompare(b.name.toLowerCase()));
-  return { posts: sorted, tags };
+  })).sort((a, b) => b.posts.length - a.posts.length || byTagName(a, b));
+  function availableTags(query, order = 'count') {
+    const term = query.toLowerCase();
+    const matches = tags.filter(tag => tag.name.toLowerCase().includes(term));
+    return order === 'name' ? matches.sort(byTagName) : matches;
+  }
+  return { posts: sorted, tags, availableTags };
 }
 
 function resolveTagFragment(fragment, tags) {
@@ -68,9 +73,12 @@ function initTagsPage() {
     return;
   }
   const records = JSON.parse(page.querySelector('#tags-data').textContent);
-  const { posts, tags } = buildTagIndex(records);
+  const { posts, tags, availableTags } = buildTagIndex(records);
   const byName = new Map(tags.map(tag => [tag.name, tag]));
   const controls = page.querySelector('[data-tag-buttons]');
+  const search = page.querySelector('[data-tag-search]');
+  const sort = page.querySelector('[data-tag-sort]');
+  const emptySearch = page.querySelector('[data-no-tags]');
   const buttons = new Map();
   const list = page.querySelector('[data-posts]');
   const status = page.querySelector('[data-post-count]');
@@ -89,7 +97,12 @@ function initTagsPage() {
   function addFilter(name, count) {
     const button = tagButton(`${name ?? 'All'} (${count})`, name);
     buttons.set(name, button);
-    controls.append(button);
+  }
+
+  function updateTagButtons() {
+    const matches = availableTags(search.value, sort.value);
+    controls.replaceChildren(buttons.get(null), ...matches.map(tag => buttons.get(tag.name)));
+    emptySearch.hidden = matches.length > 0;
   }
 
   function select(name, message = '') {
@@ -117,6 +130,9 @@ function initTagsPage() {
   page.querySelector('[data-tag-count]').textContent = `${tags.length} ${tags.length === 1 ? 'tag' : 'tags'}`;
   addFilter(null, posts.length);
   for (const tag of tags) addFilter(tag.name, tag.posts.length);
+  updateTagButtons();
+  search.addEventListener('input', updateTagButtons);
+  sort.addEventListener('change', updateTagButtons);
   page.addEventListener('click', event => {
     const button = event.target.closest('button');
     if (!button) return;
@@ -126,7 +142,10 @@ function initTagsPage() {
     const url = new URL(window.location.href);
     url.hash = selected === null ? '' : encodeURIComponent(selected);
     window.history.replaceState(window.history.state, '', url);
-    if (fromResult || button === showAll) buttons.get(selected).focus();
+    if (fromResult || button === showAll) {
+      const active = buttons.get(selected);
+      (controls.contains(active) ? active : showAll).focus();
+    }
   });
   function restore() {
     const { selected, notice } = resolveTagFragment(window.location.hash, tags);
