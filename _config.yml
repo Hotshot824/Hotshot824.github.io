@@ -48,7 +48,8 @@ permalink:                /:categories/:year-:month-:day-:title:output_ext
 
 exclude:
   - _drafts
-  - _pages
+  - _pages/about.md
+  - _pages/design
   - build.sh
   - docs
   - tests
@@ -58,11 +59,9 @@ exclude:
   - README.md
 
 collections:
-  browse:
+  pages:
     output: true
-
-extra_header_js:
-  - assets/gitbook/tags.js
+    permalink: /:collection/:path/
 
 page_width: 800px
 
