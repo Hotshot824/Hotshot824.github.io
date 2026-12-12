@@ -46,10 +46,20 @@ permalink:                /:categories/:year-:month-:day-:title:output_ext
 # Disqus comments
 # disqushandler:            sighingnow
 
+tracker:
+  google_analytics: G-LR3ZFQ321K
+
 exclude:
   - _drafts
-  - _pages
+  - _pages/about.md
+  - _pages/design
   - build.sh
+  - docs
+  - tests
+  - AGENTS.md
+  - GLOSSARY.md
+  - GLOSSARY-MAP.md
+  - README.md
 
 collections:
   pages:
