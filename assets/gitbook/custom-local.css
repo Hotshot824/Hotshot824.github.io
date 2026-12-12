@@ -12,6 +12,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: .4em;
+  margin-bottom: 1.5em;
 }
 
 .tags-page button {
@@ -44,40 +45,3 @@
   outline-offset: 2px;
 }
 
-.tags-page [data-posts] button {
-  font-size: .85em;
-}
-
-.tags-page .tag-tools {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .5em 1em;
-  margin-bottom: .75em;
-}
-
-.tags-page .tag-tools label {
-  max-width: 100%;
-}
-
-.tags-page .tag-tools input,
-.tags-page .tag-tools select {
-  box-sizing: border-box;
-  max-width: 100%;
-  padding: .2em .4em;
-  border: 1px solid currentColor;
-  border-radius: .3em;
-  background-color: white;
-  color: #263442;
-  font: inherit;
-}
-
-.book.color-theme-1 .tags-page .tag-tools :is(input, select) {
-  background-color: #f3eacb;
-  color: #493c2b;
-}
-
-.book.color-theme-2 .tags-page .tag-tools :is(input, select) {
-  color-scheme: dark;
-  background-color: #242b37;
-  color: #e4eaf2;
-}

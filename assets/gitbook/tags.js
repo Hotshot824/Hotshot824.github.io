@@ -36,12 +36,7 @@ function buildTagIndex(posts) {
     name: group.name,
     posts: [...group.posts.values()],
   })).sort((a, b) => b.posts.length - a.posts.length || byTagName(a, b));
-  function availableTags(query, order = 'count') {
-    const term = query.toLowerCase();
-    const matches = tags.filter(tag => tag.name.toLowerCase().includes(term));
-    return order === 'name' ? matches.sort(byTagName) : matches;
-  }
-  return { posts: sorted, tags, availableTags };
+  return { posts: sorted, tags };
 }
 
 function resolveTagFragment(fragment, tags) {
@@ -73,36 +68,25 @@ function initTagsPage() {
     return;
   }
   const records = JSON.parse(page.querySelector('#tags-data').textContent);
-  const { posts, tags, availableTags } = buildTagIndex(records);
+  const { posts, tags } = buildTagIndex(records);
   const byName = new Map(tags.map(tag => [tag.name, tag]));
   const controls = page.querySelector('[data-tag-buttons]');
-  const search = page.querySelector('[data-tag-search]');
-  const sort = page.querySelector('[data-tag-sort]');
-  const emptySearch = page.querySelector('[data-no-tags]');
   const buttons = new Map();
   const list = page.querySelector('[data-posts]');
-  const status = page.querySelector('[data-post-count]');
   const notice = page.querySelector('[data-tag-notice]');
-  const showAll = page.querySelector('[data-show-all]');
   let selected = null;
 
   function tagButton(text, name) {
     const button = document.createElement('button');
     button.type = 'button';
     button.textContent = text;
-    if (name !== null) button.dataset.tag = name;
+    button.dataset.tag = name;
     return button;
   }
 
   function addFilter(name, count) {
-    const button = tagButton(`${name ?? 'All'} (${count})`, name);
+    const button = tagButton(`${name} (${count})`, name);
     buttons.set(name, button);
-  }
-
-  function updateTagButtons() {
-    const matches = availableTags(search.value, sort.value);
-    controls.replaceChildren(buttons.get(null), ...matches.map(tag => buttons.get(tag.name)));
-    emptySearch.hidden = matches.length > 0;
   }
 
   function select(name, message = '') {
@@ -113,39 +97,30 @@ function initTagsPage() {
     for (const [label, button] of buttons) {
       button.setAttribute('aria-pressed', String(label === selected));
     }
-    status.textContent = `${selected ?? 'All'} · ${matches.length} ${matches.length === 1 ? 'post' : 'posts'}`;
-    showAll.hidden = selected === null;
     list.replaceChildren();
     for (const post of matches) {
       const item = document.createElement('li');
       const link = document.createElement('a');
       link.href = post.url;
       link.textContent = post.title;
-      item.append(link, ' · ', post.undated ? 'Without time' : post.date);
-      for (const label of post.tags) item.append(' ', tagButton(label, label));
+      if (!post.undated) {
+        item.append(post.date.slice(5).replace('-', '/'), ' - ');
+      }
+      item.append(link);
       list.append(item);
     }
   }
 
-  page.querySelector('[data-tag-count]').textContent = `${tags.length} ${tags.length === 1 ? 'tag' : 'tags'}`;
-  addFilter(null, posts.length);
   for (const tag of tags) addFilter(tag.name, tag.posts.length);
-  updateTagButtons();
-  search.addEventListener('input', updateTagButtons);
-  sort.addEventListener('change', updateTagButtons);
-  page.addEventListener('click', event => {
+  controls.replaceChildren(...buttons.values());
+  controls.addEventListener('click', event => {
     const button = event.target.closest('button');
     if (!button) return;
     const name = button.dataset.tag ?? null;
-    const fromResult = list.contains(button);
     select(name === selected ? null : name);
     const url = new URL(window.location.href);
     url.hash = selected === null ? '' : encodeURIComponent(selected);
     window.history.replaceState(window.history.state, '', url);
-    if (fromResult || button === showAll) {
-      const active = buttons.get(selected);
-      (controls.contains(active) ? active : showAll).focus();
-    }
   });
   function restore() {
     const { selected, notice } = resolveTagFragment(window.location.hash, tags);

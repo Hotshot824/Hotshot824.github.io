@@ -28,20 +28,3 @@ test('tags use the most frequent spelling and count distinct post URLs', () => {
   assert.deepEqual(index.posts.find(post => post.url === '/first').tags, ['os', 'Beta', 'API']);
 });
 
-test('readers can find tags by a mixed-case substring and clear the search', () => {
-  const index = buildTagIndex([
-    { title: 'Tools', url: '/tools', tags: ['Recompile', 'Compiler', 'OS'] },
-  ]);
-  assert.deepEqual(index.availableTags('mPiL').map(tag => tag.name), ['Compiler', 'Recompile']);
-  assert.deepEqual(index.availableTags('unknown'), []);
-  assert.deepEqual(index.availableTags('').map(tag => tag.name), ['Compiler', 'OS', 'Recompile']);
-});
-
-test('readers can switch between name and popularity, with count ties in name order', () => {
-  const index = buildTagIndex([
-    { title: 'Tools', url: '/tools', tags: ['Zip', 'Beta', 'alpha'] },
-    { title: 'Archive', url: '/archive', tags: ['Zip'] },
-  ]);
-  assert.deepEqual(index.availableTags('', 'name').map(tag => tag.name), ['alpha', 'Beta', 'Zip']);
-  assert.deepEqual(index.availableTags('', 'count').map(tag => tag.name), ['Zip', 'alpha', 'Beta']);
-});
