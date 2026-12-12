@@ -39,11 +39,34 @@ function buildTagIndex(posts) {
   return { posts: sorted, tags };
 }
 
-if (typeof module !== 'undefined') module.exports.buildTagIndex = buildTagIndex;
+function resolveTagFragment(fragment, tags) {
+  const encoded = fragment.replace(/^#/, '');
+  if (!encoded) return { selected: null, notice: '' };
+  let key;
+  try {
+    key = decodeURIComponent(encoded).toLowerCase();
+  } catch {
+    return { selected: null, notice: 'The tag link has invalid encoding. Showing all posts.' };
+  }
+  const tag = tags.find(tag => tag.name.toLowerCase() === key);
+  if (tag) return { selected: tag.name, notice: '' };
+  return { selected: null, notice: 'The linked tag was not found. Showing all posts.' };
+}
+
+if (typeof module !== 'undefined') {
+  module.exports.buildTagIndex = buildTagIndex;
+  module.exports.resolveTagFragment = resolveTagFragment;
+}
+
+const restoreTagSelections = new WeakMap();
 
 function initTagsPage() {
   const page = document.querySelector('.tags-page');
-  if (!page || page.dataset.initialized) return;
+  if (!page) return;
+  if (restoreTagSelections.has(page)) {
+    restoreTagSelections.get(page)();
+    return;
+  }
   const records = JSON.parse(page.querySelector('#tags-data').textContent);
   const { posts, tags } = buildTagIndex(records);
   const byName = new Map(tags.map(tag => [tag.name, tag]));
@@ -51,6 +74,7 @@ function initTagsPage() {
   const buttons = new Map();
   const list = page.querySelector('[data-posts]');
   const status = page.querySelector('[data-post-count]');
+  const notice = page.querySelector('[data-tag-notice]');
   const showAll = page.querySelector('[data-show-all]');
   let selected = null;
 
@@ -68,8 +92,10 @@ function initTagsPage() {
     controls.append(button);
   }
 
-  function select(name) {
+  function select(name, message = '') {
     selected = name;
+    notice.textContent = message;
+    notice.hidden = !message;
     const matches = selected === null ? posts : byName.get(selected).posts;
     for (const [label, button] of buttons) {
       button.setAttribute('aria-pressed', String(label === selected));
@@ -97,14 +123,22 @@ function initTagsPage() {
     const name = button.dataset.tag ?? null;
     const fromResult = list.contains(button);
     select(name === selected ? null : name);
+    const url = new URL(window.location.href);
+    url.hash = selected === null ? '' : encodeURIComponent(selected);
+    window.history.replaceState(window.history.state, '', url);
     if (fromResult || button === showAll) buttons.get(selected).focus();
   });
-  select(null);
-  page.dataset.initialized = 'true';
+  function restore() {
+    const { selected, notice } = resolveTagFragment(window.location.hash, tags);
+    select(selected, notice);
+  }
+  restoreTagSelections.set(page, restore);
+  restore();
 }
 
 if (typeof window !== 'undefined') {
   document.addEventListener('DOMContentLoaded', initTagsPage);
+  window.addEventListener('hashchange', initTagsPage);
   window.gitbook = window.gitbook || [];
   window.gitbook.push(function () {
     window.gitbook.events.on('page.change', initTagsPage);
