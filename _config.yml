@@ -46,6 +46,9 @@ permalink:                /:categories/:year-:month-:day-:title:output_ext
 # Disqus comments
 # disqushandler:            sighingnow
 
+tracker:
+  google_analytics: G-LR3ZFQ321K
+
 exclude:
   - _drafts
   - _pages/about.md
