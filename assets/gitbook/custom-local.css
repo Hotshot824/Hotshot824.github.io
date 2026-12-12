@@ -15,7 +15,8 @@
   margin-bottom: 1.5em;
 }
 
-.tags-page button {
+.tags-page button,
+.post-tags .tag-link {
   max-width: 100%;
   padding: .15em .5em;
   border: 1px solid currentColor;
@@ -24,6 +25,17 @@
   color: inherit;
   font: inherit;
   cursor: pointer;
+}
+
+.post-tags {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: .4em;
+}
+
+.post-tags .tag-link {
+  display: inline-block;
+  text-decoration: none;
 }
 
 .tags-page button[aria-pressed="true"] {
@@ -40,7 +52,8 @@
   color: #192338;
 }
 
-.tags-page button:focus-visible {
+.tags-page button:focus-visible,
+.post-tags .tag-link:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 2px;
 }
