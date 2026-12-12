@@ -7,7 +7,17 @@ date: 1970-01-01
 <section class="tags-page">
   <noscript>Enable JavaScript to browse the posts by tag.</noscript>
   <p data-tag-count></p>
+  <div class="tag-tools">
+    <label>Search tags <input type="search" data-tag-search></label>
+    <label>Sort tags
+      <select data-tag-sort>
+        <option value="count">Most posts</option>
+        <option value="name">Name (A–Z)</option>
+      </select>
+    </label>
+  </div>
   <div role="group" aria-label="Tags" data-tag-buttons></div>
+  <p role="status" data-no-tags hidden>No matching tags.</p>
   <p role="status" data-post-count></p>
   <button type="button" data-show-all hidden>Show all</button>
   <ul data-posts></ul>
