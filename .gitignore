@@ -17,6 +17,8 @@ Gemfile.lock
 
 # Skills 
 .github/skills/
+/.agents/
+*.excalidraw
 /AGENTS.md
 /.scratch/
 /GLOSSARY.md
